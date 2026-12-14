@@ -1,0 +1,23 @@
+# Command: python3 policy_audit.py
+# Timestamp: 2026-12-14T02:43:01Z
+
+=== Auditing policies/ ===
+Checking ec2-describe-az.json.template:
+  Statement 1: Effect=Allow, Action=['ec2:DescribeRegions', 'ec2:DescribeAvailabilityZones'], Resource=['*'], Condition=False
+  Result: PASS
+Checking region-lock-deny.json.template:
+  Statement 1: Effect=Deny, Action=['ec2:*'], Resource=['*'], Condition=True
+  Result: PASS
+Checking trust-policy.json.template:
+  Statement 1: Effect=Allow, Action=['sts:AssumeRole'], Resource=[], Condition=False
+  Result: PASS
+
+=== Self-testing against anti-patterns/ ===
+  corrected-policy.json.txt: PASS (expected PASS)
+  iam-wildcard-allow.json.txt: REJECTED as expected
+  not-action-allow.json.txt: REJECTED as expected
+  overly-broad-allow.json.txt: REJECTED as expected
+  principal-star.json.txt: REJECTED as expected
+  service-wildcard-allow.json.txt: REJECTED as expected
+
+Result: PASS

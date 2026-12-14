@@ -23,7 +23,7 @@ Welcome to **30 Days of DevOps: From Linux Administration to AWS Cloud Engineeri
 | 10 | Docker Security Best Practices: Building Smaller and Safer Containers | Planned | TBD | TBD |
 | **Phase 3** | **AWS Cloud Infrastructure** | | | |
 | 11 | AWS Cloud Computing Explained: Regions, Availability Zones and Core Services | Planned | TBD | TBD |
-| 12 | AWS IAM Deep Dive: Understanding Roles, Policies and Least Privilege | Planned | TBD | TBD |
+| 12 | AWS IAM Deep Dive: Understanding Roles, Policies and Least Privilege | In progress | TBD | [day-12-aws-iam-deep-dive/](day-12-aws-iam-deep-dive/) |
 | 13 | Amazon EC2 Explained: Launching and Managing Linux Cloud Servers | Planned | TBD | TBD |
 | 14 | AWS VPC Architecture: Building Secure Public and Private Subnets | Planned | TBD | TBD |
 | 15 | AWS Security Groups vs. Network ACLs | Planned | TBD | TBD |

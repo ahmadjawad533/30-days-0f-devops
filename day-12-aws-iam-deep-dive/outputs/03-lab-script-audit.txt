@@ -1,0 +1,21 @@
+# Command: grep safety audit on iam-lab/*.sh
+# Timestamp: 2026-12-14T02:43:01Z
+
+=== iam-lab/cleanup-iam-lab.sh ===
+PASS no forbidden patterns
+Mutating/deletion calls (for manual review of prefix+tag guards):
+69:    aws iam delete-role-policy --role-name "${role}" --policy-name "${inline_name}"
+89:    aws iam detach-role-policy --role-name "${role}" --policy-arn "${pol_arn}" 2>/dev/null || true
+90:    aws iam delete-policy --policy-arn "${pol_arn}"
+102:    aws iam delete-role --role-name "${role}"
+=== iam-lab/run-iam-lab.sh ===
+PASS no forbidden patterns
+Mutating/deletion calls (for manual review of prefix+tag guards):
+156:  aws iam create-policy \
+166:  aws iam create-role \
+178:  aws iam attach-role-policy --role-name "${role}" --policy-arn "${pol_arn}"
+188:  aws iam put-role-policy \
+200:  aws iam delete-role-policy --role-name "${role}" --policy-name "${inline_name}" 2>/dev/null || true
+211:    aws iam detach-role-policy --role-name "${role}" --policy-arn "${pol_arn}" 2>/dev/null || true
+212:    aws iam delete-policy --policy-arn "${pol_arn}" 2>/dev/null || true
+221:    aws iam delete-role --role-name "${role}" 2>/dev/null || true

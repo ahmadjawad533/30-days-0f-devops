@@ -1,0 +1,9 @@
+# Command: bash -n *.sh, python3 -m py_compile policy_audit.py, shellcheck (if installed)
+# Timestamp: 2026-12-14T02:43:01Z
+
+PASS bash -n: iam-lab/cleanup-iam-lab.sh
+PASS bash -n: iam-lab/run-iam-lab.sh
+PASS bash -n: static-checks.sh
+PASS py_compile: policy_audit.py
+
+shellcheck: not installed (skipped)
