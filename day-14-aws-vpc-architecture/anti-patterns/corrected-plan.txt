@@ -1,0 +1,5 @@
+CORRECTED:
+- Non-overlapping RFC 1918 VPC CIDR validated by cidr_plan.py
+- Main route table untouched; explicit associations for public-rt and private-rt
+- SSH restricted to /32 on public SG and SG-reference on private SG
+- NAT Gateway deleted and EIP released first in Tier 3 cleanup

@@ -1,0 +1,9 @@
+# Command: documentation audit (TO VERIFY markers, no prices/quotas/durations)
+# Timestamp: 2026-12-14T17:52:43Z
+
+PASS TO VERIFY present in docs/vpc-anatomy.md
+PASS TO VERIFY present in docs/subnet-plan-template.md
+PASS TO VERIFY present in docs/route-tables.md
+PASS TO VERIFY present in docs/traffic-flows.md
+PASS TO VERIFY present in docs/experiments.md
+PASS no prices, numeric durations, or quotas in docs.

@@ -1,0 +1,2 @@
+ANTI-PATTERN: Main route table has 0.0.0.0/0 -> igw-example.
+Any new subnet without an explicit route table association becomes public automatically.

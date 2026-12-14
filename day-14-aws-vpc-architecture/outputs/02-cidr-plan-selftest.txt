@@ -1,0 +1,5 @@
+# Command: python3 cidr_plan.py --self-test
+# Timestamp: 2026-12-14T17:52:43Z
+
+PASS cidr_plan.py self-test (valid RFC 1918 planned, overlap/public/small rejected)
+Result: PASS

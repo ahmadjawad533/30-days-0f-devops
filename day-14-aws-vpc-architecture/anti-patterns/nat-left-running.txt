@@ -1,0 +1,1 @@
+ANTI-PATTERN: NAT Gateway and Elastic IP left running after Tier 3 test.
