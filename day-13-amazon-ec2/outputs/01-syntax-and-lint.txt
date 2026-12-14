@@ -1,0 +1,10 @@
+# Command: bash -n *.sh, python3 -m py_compile policy_audit.py, shellcheck (if installed)
+# Timestamp: 2026-12-14T05:08:25Z
+
+PASS bash -n: ec2-lab/cleanup-ec2-lab.sh
+PASS bash -n: ec2-lab/run-ec2-lab.sh
+PASS bash -n: static-checks.sh
+PASS bash -n: user-data/init-marker.sh
+PASS py_compile: policy_audit.py
+
+shellcheck: not installed (skipped)

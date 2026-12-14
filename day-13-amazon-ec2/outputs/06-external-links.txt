@@ -1,0 +1,11 @@
+# Command: external links audit against allowed-links.txt
+# Timestamp: 2026-12-14T05:08:25Z
+
+PASS all external links allowed:
+https://aws.amazon.com/ec2/pricing/
+https://aws.amazon.com/free/
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html
+https://docs.aws.amazon.com/cli/
+https://docs.aws.amazon.com/linux/al2023/ug/

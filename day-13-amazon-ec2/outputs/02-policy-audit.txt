@@ -1,0 +1,14 @@
+# Command: python3 policy_audit.py
+# Timestamp: 2026-12-14T05:08:25Z
+
+=== Auditing policies/ ===
+  ec2-describe-az.json.template: PASS
+  ec2-trust-policy.json.template: PASS
+
+=== Self-testing against anti-patterns/ ===
+  corrected-metadata.json.txt: PASS (IMDSv2 required)
+  imdsv1-enabled.json.txt: REJECTED as expected (IMDSv2 not required)
+  open-ssh-sg.json.txt: REJECTED as expected (open 0.0.0.0/0 SSH rule)
+  secrets-in-userdata.sh.txt: REJECTED as expected (hardcoded credentials in user-data)
+
+Result: PASS
