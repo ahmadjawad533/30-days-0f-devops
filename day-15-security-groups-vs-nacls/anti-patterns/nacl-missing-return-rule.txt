@@ -1,0 +1,3 @@
+ANTI-PATTERN: Stateless NACL allows inbound TCP 8080 from client subnet,
+but outbound only allows TCP 8080 and omits ephemeral return ports (1024-65535).
+Return packets from server to client are dropped.

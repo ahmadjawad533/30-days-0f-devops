@@ -1,0 +1,2 @@
+ANTI-PATTERN: NACL rule 100 ALLOW TCP 8080 from VPC CIDR, rule 120 DENY TCP 8080 from client subnet.
+Rule 120 is never reached because NACL rules are evaluated in ascending order and stop on first match.

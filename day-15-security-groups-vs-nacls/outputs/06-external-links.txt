@@ -1,0 +1,9 @@
+# Command: external links audit against allowed-links.txt
+# Timestamp: 2026-12-14T18:16:53Z
+
+PASS all external links allowed:
+https://aws.amazon.com/vpc/pricing/
+https://docs.aws.amazon.com/cli/
+https://docs.aws.amazon.com/vpc/latest/userguide/nacl-ephemeral-ports.html
+https://docs.aws.amazon.com/vpc/latest/userguide/security-groups.html
+https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html

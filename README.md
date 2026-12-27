@@ -26,7 +26,7 @@ Welcome to **30 Days of DevOps: From Linux Administration to AWS Cloud Engineeri
 | 12 | AWS IAM Deep Dive: Understanding Roles, Policies and Least Privilege | In progress | TBD | [day-12-aws-iam-deep-dive/](day-12-aws-iam-deep-dive/) |
 | 13 | Amazon EC2 Explained: Launching and Managing Linux Cloud Servers | In progress | TBD | [day-13-amazon-ec2/](day-13-amazon-ec2/) |
 | 14 | AWS VPC Architecture: Building Secure Public and Private Subnets | In progress | TBD | [day-14-aws-vpc-architecture/](day-14-aws-vpc-architecture/) |
-| 15 | AWS Security Groups vs. Network ACLs | Planned | TBD | TBD |
+| 15 | AWS Security Groups vs. Network ACLs | In progress | TBD | [day-15-security-groups-vs-nacls/](day-15-security-groups-vs-nacls/) |
 | 16 | Amazon S3 Deep Dive | Planned | TBD | TBD |
 | 17 | Deploying a Web Application on AWS EC2 with Nginx and HTTPS | Planned | TBD | TBD |
 | 18 | AWS Load Balancing and Auto Scaling | Planned | TBD | TBD |

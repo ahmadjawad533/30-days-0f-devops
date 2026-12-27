@@ -1,0 +1,5 @@
+# Command: python3 cidr_plan.py --self-test
+# Timestamp: 2026-12-14T18:16:53Z
+
+PASS cidr_plan.py self-test (two /24 subnets planned, invalid/overlapping rejected)
+Result: PASS

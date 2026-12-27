@@ -1,0 +1,4 @@
+CORRECTED:
+- Inbound rule 90 DENY (when blocking specific source) evaluated before rule 100 ALLOW
+- Outbound rule 100 ALLOW TCP ephemeral ports 1024-65535 for stateless return traffic
+- Dedicated SGs (lab15-client-sg, lab15-server-sg) with SG-to-SG reference on port 8080
