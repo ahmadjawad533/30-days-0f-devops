@@ -1,0 +1,17 @@
+{
+  "Rules": [
+    {
+      "ID": "lab16-noncurrent-and-multipart-cleanup",
+      "Filter": {
+        "Prefix": ""
+      },
+      "Status": "Enabled",
+      "NoncurrentVersionExpiration": {
+        "NoncurrentDays": 30
+      },
+      "AbortIncompleteMultipartUpload": {
+        "DaysAfterInitiation": 7
+      }
+    }
+  ]
+}

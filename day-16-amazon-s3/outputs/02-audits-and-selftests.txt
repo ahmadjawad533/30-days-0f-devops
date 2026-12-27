@@ -1,0 +1,19 @@
+# Command: python3 policy_audit.py && python3 delete_versions.py --self-test
+# Timestamp: 2026-12-27T14:20:42Z
+
+=== Auditing policies/ ===
+  bucket-deny-one-key.json.template: PASS []
+  lifecycle.json.template: PASS ['lifecycle config valid JSON']
+  prefix-reader-policy.json.template: PASS []
+  role-trust.json.template: PASS []
+  tls-only-bucket-policy.json.template: PASS []
+
+=== Self-testing against anti-patterns/ ===
+  bpa-disabled.json.txt: REJECTED as expected (Block Public Access disabled)
+  corrected-bucket-policy.json.txt: PASS (policy check)
+  public-read-acl.json.txt: REJECTED as expected (public-read ACL)
+  s3-star-policy.json.txt: REJECTED as expected (policy check)
+  secrets-in-keys.txt: REJECTED as expected (secret embedded in object key)
+PASS delete_versions.py self-test (1003 items -> 2 batches of 1000 and 3)
+
+Result: PASS

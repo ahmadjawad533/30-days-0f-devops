@@ -27,7 +27,7 @@ Welcome to **30 Days of DevOps: From Linux Administration to AWS Cloud Engineeri
 | 13 | Amazon EC2 Explained: Launching and Managing Linux Cloud Servers | In progress | TBD | [day-13-amazon-ec2/](day-13-amazon-ec2/) |
 | 14 | AWS VPC Architecture: Building Secure Public and Private Subnets | In progress | TBD | [day-14-aws-vpc-architecture/](day-14-aws-vpc-architecture/) |
 | 15 | AWS Security Groups vs. Network ACLs | In progress | TBD | [day-15-security-groups-vs-nacls/](day-15-security-groups-vs-nacls/) |
-| 16 | Amazon S3 Deep Dive | Planned | TBD | TBD |
+| 16 | Amazon S3 Deep Dive | In progress | TBD | [day-16-amazon-s3/](day-16-amazon-s3/) |
 | 17 | Deploying a Web Application on AWS EC2 with Nginx and HTTPS | Planned | TBD | TBD |
 | 18 | AWS Load Balancing and Auto Scaling | Planned | TBD | TBD |
 | **Phase 4** | **CI/CD and Deployment Automation** | | | |
