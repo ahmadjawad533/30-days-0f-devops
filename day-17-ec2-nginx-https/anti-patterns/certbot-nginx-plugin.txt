@@ -1,0 +1,2 @@
+ANTI-PATTERN: certbot --nginx -d example.com
+Mutates Nginx config directly instead of using certbot certonly --webroot.

@@ -1,0 +1,2 @@
+ANTI-PATTERN: User=root in lab17-app.service
+Runs the Python web worker as root instead of dedicated nologin user lab17app.

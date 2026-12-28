@@ -1,0 +1,43 @@
+# Command: grep safety audit on web-lab/*.sh and deploy/*.sh
+# Timestamp: 2026-12-27T14:22:26Z
+
+=== web-lab/cleanup-web-lab.sh ===
+PASS no forbidden patterns
+29:    aws ec2 terminate-instances --region "${LAB17_REGION}" --instance-ids ${insts} >/dev/null
+33:    aws ec2 delete-security-group --region "${LAB17_REGION}" --group-id "${sg_id}" 2>/dev/null || true
+35:  aws ec2 delete-key-pair --region "${LAB17_REGION}" --key-name "lab17-key" 2>/dev/null || true
+38:      aws ec2 disassociate-route-table --region "${LAB17_REGION}" --association-id "${aid}" 2>/dev/null || true
+40:    aws ec2 delete-route-table --region "${LAB17_REGION}" --route-table-id "${rtb_id}" 2>/dev/null || true
+43:    aws ec2 delete-subnet --region "${LAB17_REGION}" --subnet-id "${sub_id}" 2>/dev/null || true
+46:    aws ec2 detach-internet-gateway --region "${LAB17_REGION}" --internet-gateway-id "${igw_id}" --vpc-id "${vpc_id}" 2>/dev/null || true
+47:    aws ec2 delete-internet-gateway --region "${LAB17_REGION}" --internet-gateway-id "${igw_id}" 2>/dev/null || true
+49:  aws ec2 delete-vpc --region "${LAB17_REGION}" --vpc-id "${vpc_id}" 2>/dev/null || true
+=== web-lab/run-web-lab.sh ===
+PASS no forbidden patterns
+93:    aws ec2 terminate-instances --region "${LAB17_REGION}" --instance-ids "${INST_ID}" >/dev/null 2>&1 || true
+96:  [[ -n "${SG_ID}" ]] && aws ec2 delete-security-group --region "${LAB17_REGION}" --group-id "${SG_ID}" 2>/dev/null || true
+97:  aws ec2 delete-key-pair --region "${LAB17_REGION}" --key-name "${PREFIX}key" 2>/dev/null || true
+98:  [[ -n "${ASSOC_ID}" ]] && aws ec2 disassociate-route-table --region "${LAB17_REGION}" --association-id "${ASSOC_ID}" 2>/dev/null || true
+99:  [[ -n "${RT_ID}" ]] && aws ec2 delete-route-table --region "${LAB17_REGION}" --route-table-id "${RT_ID}" 2>/dev/null || true
+100:  [[ -n "${SUB_ID}" ]] && aws ec2 delete-subnet --region "${LAB17_REGION}" --subnet-id "${SUB_ID}" 2>/dev/null || true
+102:    aws ec2 detach-internet-gateway --region "${LAB17_REGION}" --internet-gateway-id "${IGW_ID}" --vpc-id "${VPC_ID}" 2>/dev/null || true
+103:    aws ec2 delete-internet-gateway --region "${LAB17_REGION}" --internet-gateway-id "${IGW_ID}" 2>/dev/null || true
+105:  [[ -n "${VPC_ID}" ]] && aws ec2 delete-vpc --region "${LAB17_REGION}" --vpc-id "${VPC_ID}" 2>/dev/null || true
+118:VPC_ID="$(aws ec2 create-vpc --region "${LAB17_REGION}" --cidr-block "${LAB17_VPC_CIDR}" --tag-specifications "ResourceType=vpc,Tags=[{Key=Name,Value=${PREFIX}vpc},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'Vpc.VpcId' --output text)"
+120:SUB_ID="$(aws ec2 create-subnet --region "${LAB17_REGION}" --vpc-id "${VPC_ID}" --cidr-block "${PUB_CIDR}" --availability-zone "${AZ}" --tag-specifications "ResourceType=subnet,Tags=[{Key=Name,Value=${PREFIX}pub},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'Subnet.SubnetId' --output text)"
+121:IGW_ID="$(aws ec2 create-internet-gateway --region "${LAB17_REGION}" --tag-specifications "ResourceType=internet-gateway,Tags=[{Key=Name,Value=${PREFIX}igw},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'InternetGateway.InternetGatewayId' --output text)"
+123:RT_ID="$(aws ec2 create-route-table --region "${LAB17_REGION}" --vpc-id "${VPC_ID}" --tag-specifications "ResourceType=route-table,Tags=[{Key=Name,Value=${PREFIX}rt},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'RouteTable.RouteTableId' --output text)"
+124:aws ec2 create-route --region "${LAB17_REGION}" --route-table-id "${RT_ID}" --destination-cidr-block "0.0.0.0/0" --gateway-id "${IGW_ID}" >/dev/null
+125:ASSOC_ID="$(aws ec2 associate-route-table --region "${LAB17_REGION}" --route-table-id "${RT_ID}" --subnet-id "${SUB_ID}" --query 'AssociationId' --output text)"
+127:SG_ID="$(aws ec2 create-security-group --region "${LAB17_REGION}" --group-name "${PREFIX}web-sg" --description "SSH /32 and HTTP/HTTPS" --vpc-id "${VPC_ID}" --tag-specifications "ResourceType=security-group,Tags=[{Key=Name,Value=${PREFIX}web-sg},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'GroupId' --output text)"
+128:aws ec2 authorize-security-group-ingress --region "${LAB17_REGION}" --group-id "${SG_ID}" --protocol tcp --port 22 --cidr "${LAB17_SSH_CIDR}" >/dev/null
+129:aws ec2 authorize-security-group-ingress --region "${LAB17_REGION}" --group-id "${SG_ID}" --protocol tcp --port 80 --cidr "0.0.0.0/0" >/dev/null
+130:aws ec2 authorize-security-group-ingress --region "${LAB17_REGION}" --group-id "${SG_ID}" --protocol tcp --port 443 --cidr "0.0.0.0/0" >/dev/null
+134:aws ec2 import-key-pair --region "${LAB17_REGION}" --key-name "${PREFIX}key" --public-key-material "fileb://${TMP_SSH_DIR}/lab17-key.pub" --tag-specifications "ResourceType=key-pair,Tags=[{Key=Name,Value=${PREFIX}key},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" >/dev/null
+137:INST_ID="$(aws ec2 run-instances --region "${LAB17_REGION}" --count 1 --image-id "resolve:ssm:${SSM_PARAM}" --instance-type "${LAB17_INSTANCE_TYPE}" --key-name "${PREFIX}key" --subnet-id "${SUB_ID}" --security-group-ids "${SG_ID}" --associate-public-ip-address --metadata-options "HttpTokens=required,HttpEndpoint=enabled" --instance-initiated-shutdown-behavior terminate --block-device-mappings '[{"DeviceName":"/dev/xvda","Ebs":{"DeleteOnTermination":true,"Encrypted":true}}]' --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=${PREFIX}web},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'Instances[0].InstanceId' --output text)"
+=== deploy/remote-setup.sh ===
+PASS no forbidden patterns
+=== deploy/remote-tls.sh ===
+PASS no forbidden patterns
+=== deploy/remote-verify.sh ===
+PASS no forbidden patterns

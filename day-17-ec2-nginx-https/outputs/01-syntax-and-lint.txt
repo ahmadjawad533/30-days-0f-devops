@@ -1,0 +1,14 @@
+# Command: bash -n *.sh, python3 -m py_compile, shellcheck (if installed)
+# Timestamp: 2026-12-27T14:22:26Z
+
+PASS bash -n: app/pin-requirements.sh
+PASS bash -n: deploy/remote-setup.sh
+PASS bash -n: deploy/remote-tls.sh
+PASS bash -n: deploy/remote-verify.sh
+PASS bash -n: static-checks.sh
+PASS bash -n: web-lab/cleanup-web-lab.sh
+PASS bash -n: web-lab/run-web-lab.sh
+PASS py_compile: cidr_plan.py
+PASS py_compile: app/app.py
+
+shellcheck: not installed (skipped)
