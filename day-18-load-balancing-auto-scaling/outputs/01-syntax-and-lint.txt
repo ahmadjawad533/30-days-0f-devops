@@ -1,0 +1,11 @@
+# Command: bash -n *.sh, python3 -m py_compile, shellcheck (if installed)
+# Timestamp: 2026-12-28T04:37:49Z
+
+PASS bash -n: deploy/user-data.sh
+PASS bash -n: stack-lab/cleanup-stack-lab.sh
+PASS bash -n: stack-lab/run-stack-lab.sh
+PASS bash -n: static-checks.sh
+PASS py_compile: cidr_plan.py
+PASS py_compile: count_responses.py
+
+shellcheck: not installed (skipped)

@@ -1,0 +1,56 @@
+# Command: grep safety audit on stack-lab/*.sh
+# Timestamp: 2026-12-28T04:37:50Z
+
+=== stack-lab/cleanup-stack-lab.sh ===
+PASS no forbidden patterns
+30:aws autoscaling delete-policy --region "${LAB18_REGION}" --auto-scaling-group-name "${ASG_NAME}" --policy-name "${PREFIX}req-per-target" 2>/dev/null || true
+31:aws autoscaling delete-auto-scaling-group --region "${LAB18_REGION}" --auto-scaling-group-name "${ASG_NAME}" --force-delete 2>/dev/null || true
+35:    aws elbv2 delete-listener --region "${LAB18_REGION}" --listener-arn "${larn}" 2>/dev/null || true
+37:  aws elbv2 delete-load-balancer --region "${LAB18_REGION}" --load-balancer-arn "${alb_arn}" 2>/dev/null || true
+42:  aws elbv2 delete-target-group --region "${LAB18_REGION}" --target-group-arn "${tg_arn}" 2>/dev/null || true
+44:aws ec2 delete-launch-template --region "${LAB18_REGION}" --launch-template-name "${PREFIX}lt" 2>/dev/null || true
+48:    aws ec2 delete-security-group --region "${LAB18_REGION}" --group-id "${sg_id}" 2>/dev/null || true
+52:      aws ec2 disassociate-route-table --region "${LAB18_REGION}" --association-id "${aid}" 2>/dev/null || true
+54:    aws ec2 delete-route-table --region "${LAB18_REGION}" --route-table-id "${rtb_id}" 2>/dev/null || true
+57:    aws ec2 delete-subnet --region "${LAB18_REGION}" --subnet-id "${sub_id}" 2>/dev/null || true
+60:    aws ec2 detach-internet-gateway --region "${LAB18_REGION}" --internet-gateway-id "${igw_id}" --vpc-id "${vpc_id}" 2>/dev/null || true
+61:    aws ec2 delete-internet-gateway --region "${LAB18_REGION}" --internet-gateway-id "${igw_id}" 2>/dev/null || true
+63:  aws ec2 delete-vpc --region "${LAB18_REGION}" --vpc-id "${vpc_id}" 2>/dev/null || true
+=== stack-lab/run-stack-lab.sh ===
+PASS no forbidden patterns
+86:  aws autoscaling delete-policy --region "${LAB18_REGION}" --auto-scaling-group-name "${ASG_NAME}" --policy-name "${POLICY_NAME}" 2>/dev/null || true
+87:  aws autoscaling delete-auto-scaling-group --region "${LAB18_REGION}" --auto-scaling-group-name "${ASG_NAME}" --force-delete 2>/dev/null || true
+95:    aws elbv2 delete-listener --region "${LAB18_REGION}" --listener-arn "${larn}" 2>/dev/null || true
+97:  [[ -n "${ALB_ARN}" ]] && aws elbv2 delete-load-balancer --region "${LAB18_REGION}" --load-balancer-arn "${ALB_ARN}" 2>/dev/null || true
+99:  [[ -n "${TG_ARN}" ]] && aws elbv2 delete-target-group --region "${LAB18_REGION}" --target-group-arn "${TG_ARN}" 2>/dev/null || true
+100:  [[ -n "${LT_ID}" ]] && aws ec2 delete-launch-template --region "${LAB18_REGION}" --launch-template-id "${LT_ID}" 2>/dev/null || true
+101:  [[ -n "${ACM_ARN}" ]] && aws acm delete-certificate --region "${LAB18_REGION}" --certificate-arn "${ACM_ARN}" 2>/dev/null || true
+103:  [[ -n "${APP_SG}" ]] && aws ec2 delete-security-group --region "${LAB18_REGION}" --group-id "${APP_SG}" 2>/dev/null || true
+104:  [[ -n "${ALB_SG}" ]] && aws ec2 delete-security-group --region "${LAB18_REGION}" --group-id "${ALB_SG}" 2>/dev/null || true
+107:    aws ec2 disassociate-route-table --region "${LAB18_REGION}" --association-id "${aid}" 2>/dev/null || true
+109:  [[ -n "${PUB_RT}" ]] && aws ec2 delete-route-table --region "${LAB18_REGION}" --route-table-id "${PUB_RT}" 2>/dev/null || true
+110:  [[ -n "${PRIV_RT}" ]] && aws ec2 delete-route-table --region "${LAB18_REGION}" --route-table-id "${PRIV_RT}" 2>/dev/null || true
+112:    [[ -n "${sid}" ]] && aws ec2 delete-subnet --region "${LAB18_REGION}" --subnet-id "${sid}" 2>/dev/null || true
+115:    aws ec2 detach-internet-gateway --region "${LAB18_REGION}" --internet-gateway-id "${IGW_ID}" --vpc-id "${VPC_ID}" 2>/dev/null || true
+116:    aws ec2 delete-internet-gateway --region "${LAB18_REGION}" --internet-gateway-id "${IGW_ID}" 2>/dev/null || true
+118:  [[ -n "${VPC_ID}" ]] && aws ec2 delete-vpc --region "${LAB18_REGION}" --vpc-id "${VPC_ID}" 2>/dev/null || true
+138:VPC_ID="$(aws ec2 create-vpc --region "${LAB18_REGION}" --cidr-block "${LAB18_VPC_CIDR}" --tag-specifications "ResourceType=vpc,Tags=[{Key=Name,Value=${PREFIX}vpc},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'Vpc.VpcId' --output text)"
+139:PUB_A="$(aws ec2 create-subnet --region "${LAB18_REGION}" --vpc-id "${VPC_ID}" --cidr-block "${PUB_A_CIDR}" --availability-zone "${AZS[0]}" --tag-specifications "ResourceType=subnet,Tags=[{Key=Name,Value=${PREFIX}pub-a},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'Subnet.SubnetId' --output text)"
+140:PUB_B="$(aws ec2 create-subnet --region "${LAB18_REGION}" --vpc-id "${VPC_ID}" --cidr-block "${PUB_B_CIDR}" --availability-zone "${AZS[1]}" --tag-specifications "ResourceType=subnet,Tags=[{Key=Name,Value=${PREFIX}pub-b},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'Subnet.SubnetId' --output text)"
+141:PRIV_A="$(aws ec2 create-subnet --region "${LAB18_REGION}" --vpc-id "${VPC_ID}" --cidr-block "${PRIV_A_CIDR}" --availability-zone "${AZS[0]}" --tag-specifications "ResourceType=subnet,Tags=[{Key=Name,Value=${PREFIX}priv-a},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'Subnet.SubnetId' --output text)"
+142:PRIV_B="$(aws ec2 create-subnet --region "${LAB18_REGION}" --vpc-id "${VPC_ID}" --cidr-block "${PRIV_B_CIDR}" --availability-zone "${AZS[1]}" --tag-specifications "ResourceType=subnet,Tags=[{Key=Name,Value=${PREFIX}priv-b},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'Subnet.SubnetId' --output text)"
+144:IGW_ID="$(aws ec2 create-internet-gateway --region "${LAB18_REGION}" --tag-specifications "ResourceType=internet-gateway,Tags=[{Key=Name,Value=${PREFIX}igw},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'InternetGateway.InternetGatewayId' --output text)"
+146:PUB_RT="$(aws ec2 create-route-table --region "${LAB18_REGION}" --vpc-id "${VPC_ID}" --tag-specifications "ResourceType=route-table,Tags=[{Key=Name,Value=${PREFIX}pub-rt},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'RouteTable.RouteTableId' --output text)"
+147:PRIV_RT="$(aws ec2 create-route-table --region "${LAB18_REGION}" --vpc-id "${VPC_ID}" --tag-specifications "ResourceType=route-table,Tags=[{Key=Name,Value=${PREFIX}priv-rt},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'RouteTable.RouteTableId' --output text)"
+148:aws ec2 create-route --region "${LAB18_REGION}" --route-table-id "${PUB_RT}" --destination-cidr-block "0.0.0.0/0" --gateway-id "${IGW_ID}" >/dev/null
+152:ALB_SG="$(aws ec2 create-security-group --region "${LAB18_REGION}" --group-name "${PREFIX}alb-sg" --description "ALB from /32" --vpc-id "${VPC_ID}" --tag-specifications "ResourceType=security-group,Tags=[{Key=Name,Value=${PREFIX}alb-sg},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'GroupId' --output text)"
+156:APP_SG="$(aws ec2 create-security-group --region "${LAB18_REGION}" --group-name "${PREFIX}app-sg" --description "App 8080 from ALB SG" --vpc-id "${VPC_ID}" --tag-specifications "ResourceType=security-group,Tags=[{Key=Name,Value=${PREFIX}app-sg},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'GroupId' --output text)"
+167:LT_ID="$(aws ec2 create-launch-template --region "${LAB18_REGION}" --launch-template-name "${PREFIX}lt" --launch-template-data "file://${TMP_DIR}/lt.json" --tag-specifications "ResourceType=launch-template,Tags=[{Key=Name,Value=${PREFIX}lt},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'LaunchTemplate.LaunchTemplateId' --output text)"
+169:TG_ARN="$(aws elbv2 create-target-group --region "${LAB18_REGION}" --name "${PREFIX}tg" --protocol HTTP --port 8080 --vpc-id "${VPC_ID}" --health-check-path "/health" --target-type instance --tags "Key=${TAG_KEY},Value=${TAG_VALUE}" --query 'TargetGroups[0].TargetGroupArn' --output text)"
+172:ALB_ARN="$(aws elbv2 create-load-balancer --region "${LAB18_REGION}" --name "${PREFIX}alb" --subnets "${PUB_A}" "${PUB_B}" --security-groups "${ALB_SG}" --scheme internet-facing --type application --tags "Key=${TAG_KEY},Value=${TAG_VALUE}" --query 'LoadBalancers[0].LoadBalancerArn' --output text)"
+177:  LISTENER_ARNS+=("$(aws elbv2 create-listener --region "${LAB18_REGION}" --load-balancer-arn "${ALB_ARN}" --protocol HTTP --port 80 --default-actions "Type=forward,TargetGroupArn=${TG_ARN}" --query 'Listeners[0].ListenerArn' --output text)")
+180:  ACM_ARN="$(aws acm request-certificate --region "${LAB18_REGION}" --domain-name "${LAB18_DOMAIN}" --validation-method DNS --tags "Key=${TAG_KEY},Value=${TAG_VALUE}" --query 'CertificateArn' --output text)"
+185:  LISTENER_ARNS+=("$(aws elbv2 create-listener --region "${LAB18_REGION}" --load-balancer-arn "${ALB_ARN}" --protocol HTTPS --port 443 --ssl-policy "${ELB_SEC_POLICY}" --certificates "CertificateArn=${ACM_ARN}" --default-actions "Type=forward,TargetGroupArn=${TG_ARN}" --query 'Listeners[0].ListenerArn' --output text)")
+189:aws autoscaling create-auto-scaling-group --region "${LAB18_REGION}" \
+222:aws autoscaling terminate-instance-in-auto-scaling-group --region "${LAB18_REGION}" --instance-id "${INST_IDS[0]}" --no-should-decrement-desired-capacity >/dev/null
+240:aws autoscaling put-scaling-policy --region "${LAB18_REGION}" --auto-scaling-group-name "${ASG_NAME}" --policy-name "${POLICY_NAME}" --policy-type TargetTrackingScaling --target-tracking-configuration "file://${TMP_DIR}/tt.json" >/dev/null

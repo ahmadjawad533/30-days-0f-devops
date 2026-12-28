@@ -1,0 +1,7 @@
+# Command: documentation audit (TO VERIFY markers, no prices/quotas/durations)
+# Timestamp: 2026-12-14T18:16:53Z
+
+PASS TO VERIFY present in docs/packet-path.md
+PASS TO VERIFY present in docs/comparison-table.md
+PASS TO VERIFY present in docs/experiments.md
+PASS no prices, numeric durations, or quotas in docs.

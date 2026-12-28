@@ -1,0 +1,4 @@
+CORRECTED:
+- Gunicorn bound to 127.0.0.1:8000 as nologin user lab17app with systemd hardening
+- Nginx listens on 80/443 with http2 on; and Mozilla Intermediate TLS (no long-lived HSTS)
+- Certbot uses certonly --webroot and nginx -t runs before every reload

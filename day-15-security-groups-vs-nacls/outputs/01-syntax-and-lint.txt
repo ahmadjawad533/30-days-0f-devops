@@ -1,0 +1,10 @@
+# Command: bash -n *.sh, python3 -m py_compile cidr_plan.py, shellcheck (if installed)
+# Timestamp: 2026-12-14T18:16:53Z
+
+PASS bash -n: sg-nacl-lab/cleanup-sg-nacl-lab.sh
+PASS bash -n: sg-nacl-lab/run-sg-nacl-lab.sh
+PASS bash -n: static-checks.sh
+PASS bash -n: user-data/server-http.sh
+PASS py_compile: cidr_plan.py
+
+shellcheck: not installed (skipped)

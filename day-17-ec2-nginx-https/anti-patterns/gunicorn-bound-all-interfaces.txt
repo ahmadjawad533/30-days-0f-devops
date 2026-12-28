@@ -1,0 +1,2 @@
+ANTI-PATTERN: gunicorn --bind 0.0.0.0:8000 app:app
+Exposes Gunicorn on all interfaces instead of 127.0.0.1:8000 behind Nginx.

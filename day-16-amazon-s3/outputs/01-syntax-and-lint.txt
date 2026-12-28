@@ -1,0 +1,10 @@
+# Command: bash -n *.sh, python3 -m py_compile, shellcheck (if installed)
+# Timestamp: 2026-12-27T14:20:42Z
+
+PASS bash -n: s3-lab/cleanup-s3-lab.sh
+PASS bash -n: s3-lab/run-s3-lab.sh
+PASS bash -n: static-checks.sh
+PASS py_compile: policy_audit.py
+PASS py_compile: delete_versions.py
+
+shellcheck: not installed (skipped)

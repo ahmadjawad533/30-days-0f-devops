@@ -1,0 +1,11 @@
+# Command: bash -n *.sh, python3 -m py_compile, shellcheck (if installed)
+# Timestamp: 2026-12-28T05:06:12Z
+
+PASS bash -n: experiments/run-experiments.sh
+PASS bash -n: pipeline/pipeline.sh
+PASS bash -n: pipeline/rollback.sh
+PASS bash -n: static-checks.sh
+PASS py_compile: app/server.py
+PASS py_compile: app/test_app.py
+
+shellcheck: not installed (skipped)

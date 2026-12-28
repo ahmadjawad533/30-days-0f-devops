@@ -1,0 +1,9 @@
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-encryption.html
+https://docs.aws.amazon.com/linux/al2023/ug/
+https://aws.amazon.com/ec2/pricing/
+https://aws.amazon.com/free/
+https://docs.aws.amazon.com/cli/

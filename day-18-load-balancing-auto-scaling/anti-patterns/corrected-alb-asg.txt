@@ -1,0 +1,5 @@
+CORRECTED:
+- lab18-alb-sg allows 80 (or 443) from client /32 only
+- lab18-app-sg allows 8080 from lab18-alb-sg by SG reference only
+- ASG uses HealthCheckType="ELB" with explicit grace period
+- Cleanup deletes scaling policy -> ASG -> listeners -> ALB -> target group -> launch template -> ACM -> SGs -> network

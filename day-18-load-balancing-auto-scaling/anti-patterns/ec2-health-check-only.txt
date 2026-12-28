@@ -1,0 +1,2 @@
+ANTI-PATTERN: HealthCheckType="EC2" on an Auto Scaling group behind an ALB.
+If the application process crashes while the OS kernel is healthy, ASG never replaces the instance.

@@ -1,0 +1,9 @@
+# Command: grep safety audit on pipeline/*.sh and experiments/*.sh
+# Timestamp: 2026-12-28T05:06:12Z
+
+=== pipeline/pipeline.sh ===
+PASS no forbidden patterns
+=== pipeline/rollback.sh ===
+PASS no forbidden patterns
+=== experiments/run-experiments.sh ===
+PASS no forbidden patterns

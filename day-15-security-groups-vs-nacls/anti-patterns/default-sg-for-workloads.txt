@@ -1,0 +1,2 @@
+ANTI-PATTERN: Attaching the VPC default security group to workloads.
+The default SG allows all traffic from itself and outbound to 0.0.0.0/0, coupling unrelated workloads.

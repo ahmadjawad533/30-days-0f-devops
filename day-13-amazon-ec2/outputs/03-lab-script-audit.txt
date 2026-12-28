@@ -1,0 +1,35 @@
+# Command: grep safety audit on ec2-lab/*.sh
+# Timestamp: 2026-12-14T05:08:25Z
+
+=== ec2-lab/cleanup-ec2-lab.sh ===
+PASS no forbidden patterns
+Mutating/deletion calls:
+61:    aws ec2 terminate-instances --region "${LAB13_REGION}" --instance-ids ${ids} >/dev/null
+74:    aws ec2 delete-security-group --region "${LAB13_REGION}" --group-id "${sg_id}"
+82:    aws ec2 delete-key-pair --region "${LAB13_REGION}" --key-name "${KEY_NAME}"
+89:  aws iam remove-role-from-instance-profile --instance-profile-name "${PROFILE_NAME}" --role-name "${ROLE_NAME}" 2>/dev/null || true
+90:  aws iam delete-instance-profile --instance-profile-name "${PROFILE_NAME}" 2>/dev/null || true
+91:  aws iam detach-role-policy --role-name "${ROLE_NAME}" --policy-arn "${POLICY_ARN}" 2>/dev/null || true
+92:  aws iam delete-policy --policy-arn "${POLICY_ARN}" 2>/dev/null || true
+93:  aws iam delete-role --role-name "${ROLE_NAME}" 2>/dev/null || true
+=== ec2-lab/run-ec2-lab.sh ===
+PASS no forbidden patterns
+Mutating/deletion calls:
+120:  aws iam create-policy --policy-name "${POLICY_NAME}" --policy-document "file://${POLICY_DIR}/ec2-describe-az.json.template" --tags "Key=${TAG_KEY},Value=${TAG_VALUE}" >/dev/null
+121:  aws iam create-role --role-name "${ROLE_NAME}" --assume-role-policy-document "file://${POLICY_DIR}/ec2-trust-policy.json.template" --tags "Key=${TAG_KEY},Value=${TAG_VALUE}" >/dev/null
+122:  aws iam attach-role-policy --role-name "${ROLE_NAME}" --policy-arn "${POLICY_ARN}"
+123:  aws iam create-instance-profile --instance-profile-name "${PROFILE_NAME}" --tags "Key=${TAG_KEY},Value=${TAG_VALUE}" >/dev/null
+130:  SG_ID="$(aws ec2 create-security-group --region "${LAB13_REGION}" \
+136:  aws ec2 authorize-security-group-ingress --region "${LAB13_REGION}" \
+146:  aws ec2 import-key-pair --region "${LAB13_REGION}" \
+156:  INSTANCE_ID="$(aws ec2 run-instances --region "${LAB13_REGION}" \
+177:      aws ec2 terminate-instances --region "${LAB13_REGION}" --instance-ids "${INSTANCE_ID}" >/dev/null 2>&1 || true
+182:    aws ec2 delete-security-group --region "${LAB13_REGION}" --group-id "${SG_ID}" 2>/dev/null || true
+184:  verify_prefix "${KEY_NAME}" && aws ec2 delete-key-pair --region "${LAB13_REGION}" --key-name "${KEY_NAME}" 2>/dev/null || true
+185:  verify_prefix "${PROFILE_NAME}" && verify_prefix "${ROLE_NAME}" && aws iam remove-role-from-instance-profile --instance-profile-name "${PROFILE_NAME}" --role-name "${ROLE_NAME}" 2>/dev/null || true
+186:  verify_prefix "${PROFILE_NAME}" && aws iam delete-instance-profile --instance-profile-name "${PROFILE_NAME}" 2>/dev/null || true
+187:  verify_prefix "${ROLE_NAME}" && aws iam detach-role-policy --role-name "${ROLE_NAME}" --policy-arn "${POLICY_ARN}" 2>/dev/null || true
+188:  verify_prefix "${POLICY_NAME}" && aws iam delete-policy --policy-arn "${POLICY_ARN}" 2>/dev/null || true
+189:  verify_prefix "${ROLE_NAME}" && aws iam delete-role --role-name "${ROLE_NAME}" 2>/dev/null || true
+260:aws ec2 stop-instances --region "${LAB13_REGION}" --instance-ids "${INSTANCE_ID}" >/dev/null
+262:aws ec2 start-instances --region "${LAB13_REGION}" --instance-ids "${INSTANCE_ID}" >/dev/null

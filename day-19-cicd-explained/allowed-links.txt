@@ -1,0 +1,2 @@
+https://reproducible-builds.org/docs/archives/
+https://www.gnu.org/software/tar/manual/

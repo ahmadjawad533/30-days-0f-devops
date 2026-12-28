@@ -1,0 +1,24 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowListLogsPrefixOnly",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "@BUCKET_ARN@",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": [
+            "logs/*"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "AllowGetLogsPrefixOnly",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "@BUCKET_ARN@/logs/*"
+    }
+  ]
+}

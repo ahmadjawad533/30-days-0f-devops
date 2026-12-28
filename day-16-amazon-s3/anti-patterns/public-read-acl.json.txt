@@ -1,0 +1,4 @@
+{
+  "ACL": "public-read",
+  "Grantee": "http://acs.amazonaws.com/groups/global/AllUsers"
+}

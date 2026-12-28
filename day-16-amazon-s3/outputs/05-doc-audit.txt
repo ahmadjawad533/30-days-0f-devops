@@ -1,0 +1,6 @@
+# Command: documentation audit (TO VERIFY markers, no prices/quotas/durations)
+# Timestamp: 2026-12-27T14:20:42Z
+
+PASS TO VERIFY present in docs/s3-security-layers.md
+PASS TO VERIFY present in docs/experiments.md
+PASS no prices, numeric durations, or quotas in docs.

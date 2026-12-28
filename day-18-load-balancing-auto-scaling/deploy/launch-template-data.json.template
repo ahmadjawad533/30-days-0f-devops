@@ -1,0 +1,22 @@
+{
+  "ImageId": "resolve:ssm:@SSM_AMI_PARAM@",
+  "InstanceType": "@INSTANCE_TYPE@",
+  "UserData": "@USER_DATA_B64@",
+  "InstanceInitiatedShutdownBehavior": "terminate",
+  "MetadataOptions": {
+    "HttpEndpoint": "enabled",
+    "HttpTokens": "required"
+  },
+  "BlockDeviceMappings": [
+    {
+      "DeviceName": "/dev/xvda",
+      "Ebs": {
+        "DeleteOnTermination": true,
+        "Encrypted": true
+      }
+    }
+  ],
+  "SecurityGroupIds": [
+    "@APP_SG_ID@"
+  ]
+}

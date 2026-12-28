@@ -1,0 +1,7 @@
+https://docs.aws.amazon.com/vpc/latest/userguide/
+https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html
+https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html
+https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html
+https://docs.aws.amazon.com/vpc/latest/userguide/vpc-dns.html
+https://aws.amazon.com/vpc/pricing/
+https://docs.aws.amazon.com/cli/

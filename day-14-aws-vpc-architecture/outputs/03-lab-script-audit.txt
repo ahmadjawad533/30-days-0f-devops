@@ -1,0 +1,59 @@
+# Command: grep safety audit on vpc-lab/*.sh
+# Timestamp: 2026-12-14T17:52:43Z
+
+=== vpc-lab/cleanup-vpc-lab.sh ===
+PASS no forbidden patterns
+Mutating/deletion calls:
+45:  aws ec2 delete-nat-gateway --region "${LAB14_REGION}" --nat-gateway-id "${nat_id}" >/dev/null 2>&1 || true
+49:  aws ec2 release-address --region "${LAB14_REGION}" --allocation-id "${alloc_id}" 2>/dev/null || true
+55:  aws ec2 terminate-instances --region "${LAB14_REGION}" --instance-ids ${INST_IDS} >/dev/null
+61:  aws ec2 delete-security-group --region "${LAB14_REGION}" --group-id "${sg_id}" 2>/dev/null || true
+63:aws ec2 delete-key-pair --region "${LAB14_REGION}" --key-name "lab14-key" 2>/dev/null || true
+69:      aws ec2 disassociate-route-table --region "${LAB14_REGION}" --association-id "${assoc_id}" 2>/dev/null || true
+71:    aws ec2 delete-route-table --region "${LAB14_REGION}" --route-table-id "${rtb_id}" 2>/dev/null || true
+74:    aws ec2 delete-subnet --region "${LAB14_REGION}" --subnet-id "${sub_id}" 2>/dev/null || true
+77:    aws ec2 detach-internet-gateway --region "${LAB14_REGION}" --internet-gateway-id "${igw_id}" --vpc-id "${vpc_id}" 2>/dev/null || true
+78:    aws ec2 delete-internet-gateway --region "${LAB14_REGION}" --internet-gateway-id "${igw_id}" 2>/dev/null || true
+80:  aws ec2 delete-vpc --region "${LAB14_REGION}" --vpc-id "${vpc_id}" 2>/dev/null || true
+=== vpc-lab/run-vpc-lab.sh ===
+PASS no forbidden patterns
+Mutating/deletion calls:
+133:    aws ec2 delete-nat-gateway --region "${LAB14_REGION}" --nat-gateway-id "${NAT_ID}" >/dev/null 2>&1 || true
+142:    aws ec2 release-address --region "${LAB14_REGION}" --allocation-id "${EIP_ALLOC_ID}" 2>/dev/null || true
+155:    aws ec2 terminate-instances --region "${LAB14_REGION}" --instance-ids "${inst_ids[@]}" >/dev/null 2>&1 || true
+159:  [[ -n "${PRIV_SG_ID}" ]] && aws ec2 delete-security-group --region "${LAB14_REGION}" --group-id "${PRIV_SG_ID}" 2>/dev/null || true
+160:  [[ -n "${PUB_SG_ID}" ]] && aws ec2 delete-security-group --region "${LAB14_REGION}" --group-id "${PUB_SG_ID}" 2>/dev/null || true
+161:  verify_prefix "${PREFIX}key" && aws ec2 delete-key-pair --region "${LAB14_REGION}" --key-name "${PREFIX}key" 2>/dev/null || true
+164:    aws ec2 disassociate-route-table --region "${LAB14_REGION}" --association-id "${aid}" 2>/dev/null || true
+166:  [[ -n "${PUB_RT_ID}" ]] && aws ec2 delete-route-table --region "${LAB14_REGION}" --route-table-id "${PUB_RT_ID}" 2>/dev/null || true
+167:  [[ -n "${PRIV_RT_ID}" ]] && aws ec2 delete-route-table --region "${LAB14_REGION}" --route-table-id "${PRIV_RT_ID}" 2>/dev/null || true
+169:    [[ -n "${sid}" ]] && aws ec2 delete-subnet --region "${LAB14_REGION}" --subnet-id "${sid}" 2>/dev/null || true
+172:    aws ec2 detach-internet-gateway --region "${LAB14_REGION}" --internet-gateway-id "${IGW_ID}" --vpc-id "${VPC_ID}" 2>/dev/null || true
+173:    aws ec2 delete-internet-gateway --region "${LAB14_REGION}" --internet-gateway-id "${IGW_ID}" 2>/dev/null || true
+178:    [[ "${vtag}" == "${TAG_VALUE}" ]] && aws ec2 delete-vpc --region "${LAB14_REGION}" --vpc-id "${VPC_ID}" 2>/dev/null || true
+208:VPC_ID="$(aws ec2 create-vpc --region "${LAB14_REGION}" --cidr-block "${LAB14_VPC_CIDR}" \
+213:aws ec2 modify-vpc-attribute --region "${LAB14_REGION}" --vpc-id "${VPC_ID}" --enable-dns-support
+214:aws ec2 modify-vpc-attribute --region "${LAB14_REGION}" --vpc-id "${VPC_ID}" --enable-dns-hostnames
+216:PUB_A_ID="$(aws ec2 create-subnet --region "${LAB14_REGION}" --vpc-id "${VPC_ID}" --cidr-block "${PUB_A_CIDR}" --availability-zone "${AZ_A}" --tag-specifications "ResourceType=subnet,Tags=[{Key=Name,Value=${PREFIX}public-a},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'Subnet.SubnetId' --output text)"
+217:PUB_B_ID="$(aws ec2 create-subnet --region "${LAB14_REGION}" --vpc-id "${VPC_ID}" --cidr-block "${PUB_B_CIDR}" --availability-zone "${AZ_B}" --tag-specifications "ResourceType=subnet,Tags=[{Key=Name,Value=${PREFIX}public-b},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'Subnet.SubnetId' --output text)"
+218:PRIV_A_ID="$(aws ec2 create-subnet --region "${LAB14_REGION}" --vpc-id "${VPC_ID}" --cidr-block "${PRIV_A_CIDR}" --availability-zone "${AZ_A}" --tag-specifications "ResourceType=subnet,Tags=[{Key=Name,Value=${PREFIX}private-a},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'Subnet.SubnetId' --output text)"
+219:PRIV_B_ID="$(aws ec2 create-subnet --region "${LAB14_REGION}" --vpc-id "${VPC_ID}" --cidr-block "${PRIV_B_CIDR}" --availability-zone "${AZ_B}" --tag-specifications "ResourceType=subnet,Tags=[{Key=Name,Value=${PREFIX}private-b},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'Subnet.SubnetId' --output text)"
+221:IGW_ID="$(aws ec2 create-internet-gateway --region "${LAB14_REGION}" --tag-specifications "ResourceType=internet-gateway,Tags=[{Key=Name,Value=${PREFIX}igw},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'InternetGateway.InternetGatewayId' --output text)"
+224:PUB_RT_ID="$(aws ec2 create-route-table --region "${LAB14_REGION}" --vpc-id "${VPC_ID}" --tag-specifications "ResourceType=route-table,Tags=[{Key=Name,Value=${PREFIX}public-rt},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'RouteTable.RouteTableId' --output text)"
+225:PRIV_RT_ID="$(aws ec2 create-route-table --region "${LAB14_REGION}" --vpc-id "${VPC_ID}" --tag-specifications "ResourceType=route-table,Tags=[{Key=Name,Value=${PREFIX}private-rt},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'RouteTable.RouteTableId' --output text)"
+227:aws ec2 create-route --region "${LAB14_REGION}" --route-table-id "${PUB_RT_ID}" --destination-cidr-block "0.0.0.0/0" --gateway-id "${IGW_ID}" >/dev/null
+229:ASSOC_IDS+=("$(aws ec2 associate-route-table --region "${LAB14_REGION}" --route-table-id "${PUB_RT_ID}" --subnet-id "${PUB_A_ID}" --query 'AssociationId' --output text)")
+230:ASSOC_IDS+=("$(aws ec2 associate-route-table --region "${LAB14_REGION}" --route-table-id "${PUB_RT_ID}" --subnet-id "${PUB_B_ID}" --query 'AssociationId' --output text)")
+231:ASSOC_IDS+=("$(aws ec2 associate-route-table --region "${LAB14_REGION}" --route-table-id "${PRIV_RT_ID}" --subnet-id "${PRIV_A_ID}" --query 'AssociationId' --output text)")
+232:ASSOC_IDS+=("$(aws ec2 associate-route-table --region "${LAB14_REGION}" --route-table-id "${PRIV_RT_ID}" --subnet-id "${PRIV_B_ID}" --query 'AssociationId' --output text)")
+241:  PUB_SG_ID="$(aws ec2 create-security-group --region "${LAB14_REGION}" --group-name "${PREFIX}public-ssh" --description "Public SSH from /32" --vpc-id "${VPC_ID}" --tag-specifications "ResourceType=security-group,Tags=[{Key=Name,Value=${PREFIX}public-ssh},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'GroupId' --output text)"
+242:  aws ec2 authorize-security-group-ingress --region "${LAB14_REGION}" --group-id "${PUB_SG_ID}" --protocol tcp --port 22 --cidr "${LAB14_SSH_CIDR}" >/dev/null
+244:  PRIV_SG_ID="$(aws ec2 create-security-group --region "${LAB14_REGION}" --group-name "${PREFIX}private-ssh" --description "Private SSH from public SG" --vpc-id "${VPC_ID}" --tag-specifications "ResourceType=security-group,Tags=[{Key=Name,Value=${PREFIX}private-ssh},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'GroupId' --output text)"
+245:  aws ec2 authorize-security-group-ingress --region "${LAB14_REGION}" --group-id "${PRIV_SG_ID}" --protocol tcp --port 22 --source-group "${PUB_SG_ID}" >/dev/null
+251:  aws ec2 import-key-pair --region "${LAB14_REGION}" --key-name "${PREFIX}key" --public-key-material "fileb://${TMP_SSH_DIR}/lab14-key.pub" --tag-specifications "ResourceType=key-pair,Tags=[{Key=Name,Value=${PREFIX}key},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" >/dev/null
+254:  PUB_INST_ID="$(aws ec2 run-instances --region "${LAB14_REGION}" --count 1 --image-id "resolve:ssm:${SSM_PARAM}" --instance-type "${LAB14_INSTANCE_TYPE}" --key-name "${PREFIX}key" --subnet-id "${PUB_A_ID}" --security-group-ids "${PUB_SG_ID}" --associate-public-ip-address --metadata-options "HttpTokens=required,HttpEndpoint=enabled" --instance-initiated-shutdown-behavior terminate --block-device-mappings '[{"DeviceName":"/dev/xvda","Ebs":{"DeleteOnTermination":true,"Encrypted":true}}]' --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=${PREFIX}public-ec2},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'Instances[0].InstanceId' --output text)"
+255:  PRIV_INST_ID="$(aws ec2 run-instances --region "${LAB14_REGION}" --count 1 --image-id "resolve:ssm:${SSM_PARAM}" --instance-type "${LAB14_INSTANCE_TYPE}" --key-name "${PREFIX}key" --subnet-id "${PRIV_A_ID}" --security-group-ids "${PRIV_SG_ID}" --no-associate-public-ip-address --metadata-options "HttpTokens=required,HttpEndpoint=enabled" --instance-initiated-shutdown-behavior terminate --block-device-mappings '[{"DeviceName":"/dev/xvda","Ebs":{"DeleteOnTermination":true,"Encrypted":true}}]' --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=${PREFIX}private-ec2},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'Instances[0].InstanceId' --output text)"
+275:    EIP_ALLOC_ID="$(aws ec2 allocate-address --region "${LAB14_REGION}" --domain vpc --tag-specifications "ResourceType=elastic-ip,Tags=[{Key=Name,Value=${PREFIX}nat-eip},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'AllocationId' --output text)"
+276:    NAT_ID="$(aws ec2 create-nat-gateway --region "${LAB14_REGION}" --subnet-id "${PUB_A_ID}" --allocation-id "${EIP_ALLOC_ID}" --tag-specifications "ResourceType=natgateway,Tags=[{Key=Name,Value=${PREFIX}nat},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'NatGateway.NatGatewayId' --output text)"
+284:    aws ec2 create-route --region "${LAB14_REGION}" --route-table-id "${PRIV_RT_ID}" --destination-cidr-block "0.0.0.0/0" --nat-gateway-id "${NAT_ID}" >/dev/null
+294:    aws ec2 delete-route --region "${LAB14_REGION}" --route-table-id "${PRIV_RT_ID}" --destination-cidr-block "0.0.0.0/0" 2>/dev/null || true

@@ -1,0 +1,39 @@
+# Command: grep safety audit on s3-lab/*.sh
+# Timestamp: 2026-12-27T14:20:42Z
+
+=== s3-lab/cleanup-s3-lab.sh ===
+PASS no forbidden patterns
+Mutating/deletion calls:
+41:          [[ -n "${batch_json}" ]] && aws s3api delete-objects --bucket "${b}" --region "${LAB16_REGION}" --delete "${batch_json}" >/dev/null 2>&1 || true
+43:    aws s3api delete-bucket --bucket "${b}" --region "${LAB16_REGION}" 2>/dev/null || true
+49:aws iam detach-role-policy --role-name "${ROLE_NAME}" --policy-arn "${POLICY_ARN}" 2>/dev/null || true
+50:aws iam delete-policy --policy-arn "${POLICY_ARN}" 2>/dev/null || true
+51:aws iam delete-role --role-name "${ROLE_NAME}" 2>/dev/null || true
+=== s3-lab/run-s3-lab.sh ===
+PASS no forbidden patterns
+Mutating/deletion calls:
+94:      [[ -n "${mkey}" ]] && [[ -n "${mup}" ]] && aws s3api abort-multipart-upload --bucket "${BUCKET}" --region "${LAB16_REGION}" --key "${mkey}" --upload-id "${mup}" 2>/dev/null || true
+100:          [[ -n "${batch_json}" ]] && aws s3api delete-objects --bucket "${BUCKET}" --region "${LAB16_REGION}" --delete "${batch_json}" >/dev/null 2>&1 || true
+103:    aws s3api delete-bucket --bucket "${BUCKET}" --region "${LAB16_REGION}" 2>/dev/null || true
+107:    aws iam detach-role-policy --role-name "${ROLE_NAME}" --policy-arn "${POLICY_ARN}" 2>/dev/null || true
+108:    aws iam delete-policy --policy-arn "${POLICY_ARN}" 2>/dev/null || true
+109:    aws iam delete-role --role-name "${ROLE_NAME}" 2>/dev/null || true
+124:  aws s3api create-bucket --bucket "${BUCKET}" --region "${LAB16_REGION}" >/dev/null
+126:  aws s3api create-bucket --bucket "${BUCKET}" --region "${LAB16_REGION}" --create-bucket-configuration "LocationConstraint=${LAB16_REGION}" >/dev/null
+128:aws s3api put-bucket-tagging --bucket "${BUCKET}" --region "${LAB16_REGION}" --tagging "TagSet=[{Key=${TAG_KEY},Value=${TAG_VALUE}}]"
+133:  aws s3api put-public-access-block --bucket "${BUCKET}" --region "${LAB16_REGION}" \
+135:  aws s3api put-bucket-ownership-controls --bucket "${BUCKET}" --region "${LAB16_REGION}" \
+143:  aws s3api put-object --bucket "${BUCKET}" --region "${LAB16_REGION}" --key "${pfx}/item.txt" --body "${TMP_DIR}/sample.txt" >/dev/null
+146:aws s3api put-object --bucket "${BUCKET}" --region "${LAB16_REGION}" --key "logs/denied.txt" --body "${TMP_DIR}/secret.txt" >/dev/null
+168:aws s3api put-bucket-policy --bucket "${BUCKET}" --region "${LAB16_REGION}" --policy "file://${TMP_DIR}/tls.json"
+174:aws s3api put-bucket-versioning --bucket "${BUCKET}" --region "${LAB16_REGION}" --versioning-configuration "Status=Enabled"
+175:aws s3api put-object --bucket "${BUCKET}" --region "${LAB16_REGION}" --key "data/vtest.txt" --body "${TMP_DIR}/sample.txt" >/dev/null
+176:DEL_MARKER_VID="$(aws s3api delete-object --bucket "${BUCKET}" --region "${LAB16_REGION}" --key "data/vtest.txt" --query 'VersionId' --output text)"
+177:aws s3api delete-object --bucket "${BUCKET}" --region "${LAB16_REGION}" --key "data/vtest.txt" --version-id "${DEL_MARKER_VID}" >/dev/null
+183:aws s3api put-bucket-lifecycle-configuration --bucket "${BUCKET}" --region "${LAB16_REGION}" --lifecycle-configuration "file://${POLICY_DIR}/lifecycle.json.template"
+184:UPLOAD_ID="$(aws s3api create-multipart-upload --bucket "${BUCKET}" --region "${LAB16_REGION}" --key "archive/mp.bin" --query 'UploadId' --output text)"
+186:aws s3api abort-multipart-upload --bucket "${BUCKET}" --region "${LAB16_REGION}" --key "archive/mp.bin" --upload-id "${UPLOAD_ID}"
+197:  aws iam create-policy --policy-name "${POLICY_NAME}" --policy-document "file://${TMP_DIR}/prefix.json" --tags "Key=${TAG_KEY},Value=${TAG_VALUE}" >/dev/null
+198:  aws iam create-role --role-name "${ROLE_NAME}" --assume-role-policy-document "file://${TMP_DIR}/trust.json" --tags "Key=${TAG_KEY},Value=${TAG_VALUE}" >/dev/null
+199:  aws iam attach-role-policy --role-name "${ROLE_NAME}" --policy-arn "${POLICY_ARN}"
+200:  aws s3api put-bucket-policy --bucket "${BUCKET}" --region "${LAB16_REGION}" --policy "file://${TMP_DIR}/deny-key.json"

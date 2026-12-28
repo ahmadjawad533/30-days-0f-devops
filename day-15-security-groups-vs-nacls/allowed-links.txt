@@ -1,0 +1,6 @@
+https://docs.aws.amazon.com/vpc/latest/userguide/
+https://docs.aws.amazon.com/vpc/latest/userguide/security-groups.html
+https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+https://docs.aws.amazon.com/vpc/latest/userguide/nacl-ephemeral-ports.html
+https://aws.amazon.com/vpc/pricing/
+https://docs.aws.amazon.com/cli/

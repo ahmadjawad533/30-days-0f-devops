@@ -1,0 +1,6 @@
+# Command: external links audit against allowed-links.txt
+# Timestamp: 2026-12-28T05:06:12Z
+
+PASS all external links allowed:
+https://reproducible-builds.org/docs/archives/
+https://www.gnu.org/software/tar/manual/

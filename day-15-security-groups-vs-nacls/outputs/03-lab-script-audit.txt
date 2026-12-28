@@ -1,0 +1,63 @@
+# Command: grep safety audit on sg-nacl-lab/*.sh
+# Timestamp: 2026-12-14T18:16:53Z
+
+=== sg-nacl-lab/cleanup-sg-nacl-lab.sh ===
+PASS no forbidden patterns
+Mutating/deletion calls:
+36:      aws ec2 replace-network-acl-association --region "${LAB15_REGION}" --association-id "${assoc_id}" --network-acl-id "${def_nacl}" >/dev/null 2>&1 || true
+38:    aws ec2 delete-network-acl --region "${LAB15_REGION}" --network-acl-id "${nacl_id}" 2>/dev/null || true
+43:    aws ec2 terminate-instances --region "${LAB15_REGION}" --instance-ids ${insts} >/dev/null
+48:    aws ec2 delete-security-group --region "${LAB15_REGION}" --group-id "${sg_id}" 2>/dev/null || true
+50:  aws ec2 delete-key-pair --region "${LAB15_REGION}" --key-name "lab15-key" 2>/dev/null || true
+54:      aws ec2 disassociate-route-table --region "${LAB15_REGION}" --association-id "${aid}" 2>/dev/null || true
+56:    aws ec2 delete-route-table --region "${LAB15_REGION}" --route-table-id "${rtb_id}" 2>/dev/null || true
+60:    aws ec2 delete-subnet --region "${LAB15_REGION}" --subnet-id "${sub_id}" 2>/dev/null || true
+63:    aws ec2 detach-internet-gateway --region "${LAB15_REGION}" --internet-gateway-id "${igw_id}" --vpc-id "${vpc_id}" 2>/dev/null || true
+64:    aws ec2 delete-internet-gateway --region "${LAB15_REGION}" --internet-gateway-id "${igw_id}" 2>/dev/null || true
+66:  aws ec2 delete-vpc --region "${LAB15_REGION}" --vpc-id "${vpc_id}" 2>/dev/null || true
+=== sg-nacl-lab/run-sg-nacl-lab.sh ===
+PASS no forbidden patterns
+Mutating/deletion calls:
+93:    aws ec2 replace-network-acl-association --region "${LAB15_REGION}" --association-id "${CUR_NACL_ASSOC_ID}" --network-acl-id "${DEFAULT_NACL_ID}" >/dev/null 2>&1 || true
+101:  [[ -n "${CUSTOM_NACL_ID}" ]] && aws ec2 delete-network-acl --region "${LAB15_REGION}" --network-acl-id "${CUSTOM_NACL_ID}" 2>/dev/null || true
+107:    aws ec2 terminate-instances --region "${LAB15_REGION}" --instance-ids "${insts[@]}" >/dev/null 2>&1 || true
+111:  [[ -n "${SERVER_SG_ID}" ]] && aws ec2 delete-security-group --region "${LAB15_REGION}" --group-id "${SERVER_SG_ID}" 2>/dev/null || true
+112:  [[ -n "${CLIENT_SG_ID}" ]] && aws ec2 delete-security-group --region "${LAB15_REGION}" --group-id "${CLIENT_SG_ID}" 2>/dev/null || true
+113:  verify_prefix "${PREFIX}key" && aws ec2 delete-key-pair --region "${LAB15_REGION}" --key-name "${PREFIX}key" 2>/dev/null || true
+115:  [[ -n "${ASSOC_PUB}" ]] && aws ec2 disassociate-route-table --region "${LAB15_REGION}" --association-id "${ASSOC_PUB}" 2>/dev/null || true
+116:  [[ -n "${ASSOC_PRIV}" ]] && aws ec2 disassociate-route-table --region "${LAB15_REGION}" --association-id "${ASSOC_PRIV}" 2>/dev/null || true
+117:  [[ -n "${PUB_RT_ID}" ]] && aws ec2 delete-route-table --region "${LAB15_REGION}" --route-table-id "${PUB_RT_ID}" 2>/dev/null || true
+118:  [[ -n "${PRIV_RT_ID}" ]] && aws ec2 delete-route-table --region "${LAB15_REGION}" --route-table-id "${PRIV_RT_ID}" 2>/dev/null || true
+119:  [[ -n "${PUB_SUB_ID}" ]] && aws ec2 delete-subnet --region "${LAB15_REGION}" --subnet-id "${PUB_SUB_ID}" 2>/dev/null || true
+120:  [[ -n "${PRIV_SUB_ID}" ]] && aws ec2 delete-subnet --region "${LAB15_REGION}" --subnet-id "${PRIV_SUB_ID}" 2>/dev/null || true
+122:    aws ec2 detach-internet-gateway --region "${LAB15_REGION}" --internet-gateway-id "${IGW_ID}" --vpc-id "${VPC_ID}" 2>/dev/null || true
+123:    aws ec2 delete-internet-gateway --region "${LAB15_REGION}" --internet-gateway-id "${IGW_ID}" 2>/dev/null || true
+126:    aws ec2 delete-vpc --region "${LAB15_REGION}" --vpc-id "${VPC_ID}" 2>/dev/null || true
+144:VPC_ID="$(aws ec2 create-vpc --region "${LAB15_REGION}" --cidr-block "${LAB15_VPC_CIDR}" --tag-specifications "ResourceType=vpc,Tags=[{Key=Name,Value=${PREFIX}vpc},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'Vpc.VpcId' --output text)"
+147:PUB_SUB_ID="$(aws ec2 create-subnet --region "${LAB15_REGION}" --vpc-id "${VPC_ID}" --cidr-block "${CLIENT_CIDR}" --availability-zone "${AZ}" --tag-specifications "ResourceType=subnet,Tags=[{Key=Name,Value=${PREFIX}client-pub},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'Subnet.SubnetId' --output text)"
+148:PRIV_SUB_ID="$(aws ec2 create-subnet --region "${LAB15_REGION}" --vpc-id "${VPC_ID}" --cidr-block "${SERVER_CIDR}" --availability-zone "${AZ}" --tag-specifications "ResourceType=subnet,Tags=[{Key=Name,Value=${PREFIX}server-priv},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'Subnet.SubnetId' --output text)"
+150:IGW_ID="$(aws ec2 create-internet-gateway --region "${LAB15_REGION}" --tag-specifications "ResourceType=internet-gateway,Tags=[{Key=Name,Value=${PREFIX}igw},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'InternetGateway.InternetGatewayId' --output text)"
+151:aws ec2 attach-internet-gateway --region "${LAB15_REGION}" --internet-gateway-id "${IGW_ID}" --vpc-id "${VPC_ID}"
+153:PUB_RT_ID="$(aws ec2 create-route-table --region "${LAB15_REGION}" --vpc-id "${VPC_ID}" --tag-specifications "ResourceType=route-table,Tags=[{Key=Name,Value=${PREFIX}public-rt},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'RouteTable.RouteTableId' --output text)"
+154:PRIV_RT_ID="$(aws ec2 create-route-table --region "${LAB15_REGION}" --vpc-id "${VPC_ID}" --tag-specifications "ResourceType=route-table,Tags=[{Key=Name,Value=${PREFIX}private-rt},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'RouteTable.RouteTableId' --output text)"
+155:aws ec2 create-route --region "${LAB15_REGION}" --route-table-id "${PUB_RT_ID}" --destination-cidr-block "0.0.0.0/0" --gateway-id "${IGW_ID}" >/dev/null
+156:ASSOC_PUB="$(aws ec2 associate-route-table --region "${LAB15_REGION}" --route-table-id "${PUB_RT_ID}" --subnet-id "${PUB_SUB_ID}" --query 'AssociationId' --output text)"
+157:ASSOC_PRIV="$(aws ec2 associate-route-table --region "${LAB15_REGION}" --route-table-id "${PRIV_RT_ID}" --subnet-id "${PRIV_SUB_ID}" --query 'AssociationId' --output text)"
+159:CLIENT_SG_ID="$(aws ec2 create-security-group --region "${LAB15_REGION}" --group-name "${PREFIX}client-sg" --description "Client SSH from /32" --vpc-id "${VPC_ID}" --tag-specifications "ResourceType=security-group,Tags=[{Key=Name,Value=${PREFIX}client-sg},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'GroupId' --output text)"
+160:aws ec2 authorize-security-group-ingress --region "${LAB15_REGION}" --group-id "${CLIENT_SG_ID}" --protocol tcp --port 22 --cidr "${LAB15_SSH_CIDR}" >/dev/null
+162:SERVER_SG_ID="$(aws ec2 create-security-group --region "${LAB15_REGION}" --group-name "${PREFIX}server-sg" --description "Server SG (no SSH)" --vpc-id "${VPC_ID}" --tag-specifications "ResourceType=security-group,Tags=[{Key=Name,Value=${PREFIX}server-sg},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'GroupId' --output text)"
+169:CUSTOM_NACL_ID="$(aws ec2 create-network-acl --region "${LAB15_REGION}" --vpc-id "${VPC_ID}" --tag-specifications "ResourceType=network-acl,Tags=[{Key=Name,Value=${PREFIX}server-nacl},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'NetworkAcl.NetworkAclId' --output text)"
+170:aws ec2 create-network-acl-entry --region "${LAB15_REGION}" --network-acl-id "${CUSTOM_NACL_ID}" --ingress --rule-number 100 --protocol 6 --rule-action allow --cidr-block "${CLIENT_CIDR}" --port-range "From=8080,To=8080"
+171:aws ec2 create-network-acl-entry --region "${LAB15_REGION}" --network-acl-id "${CUSTOM_NACL_ID}" --egress --rule-number 100 --protocol 6 --rule-action allow --cidr-block "${CLIENT_CIDR}" --port-range "From=1024,To=65535"
+172:CUR_NACL_ASSOC_ID="$(aws ec2 replace-network-acl-association --region "${LAB15_REGION}" --association-id "${ORIG_ASSOC_ID}" --network-acl-id "${CUSTOM_NACL_ID}" --query 'NewAssociationId' --output text)"
+176:aws ec2 import-key-pair --region "${LAB15_REGION}" --key-name "${PREFIX}key" --public-key-material "fileb://${TMP_SSH_DIR}/lab15-key.pub" --tag-specifications "ResourceType=key-pair,Tags=[{Key=Name,Value=${PREFIX}key},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" >/dev/null
+179:CLIENT_INST_ID="$(aws ec2 run-instances --region "${LAB15_REGION}" --count 1 --image-id "resolve:ssm:${SSM_PARAM}" --instance-type "${LAB15_INSTANCE_TYPE}" --key-name "${PREFIX}key" --subnet-id "${PUB_SUB_ID}" --security-group-ids "${CLIENT_SG_ID}" --associate-public-ip-address --metadata-options "HttpTokens=required,HttpEndpoint=enabled" --instance-initiated-shutdown-behavior terminate --block-device-mappings '[{"DeviceName":"/dev/xvda","Ebs":{"DeleteOnTermination":true,"Encrypted":true}}]' --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=${PREFIX}client},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'Instances[0].InstanceId' --output text)"
+180:SERVER_INST_ID="$(aws ec2 run-instances --region "${LAB15_REGION}" --count 1 --image-id "resolve:ssm:${SSM_PARAM}" --instance-type "${LAB15_INSTANCE_TYPE}" --subnet-id "${PRIV_SUB_ID}" --security-group-ids "${SERVER_SG_ID}" --no-associate-public-ip-address --metadata-options "HttpTokens=required,HttpEndpoint=enabled" --instance-initiated-shutdown-behavior terminate --block-device-mappings '[{"DeviceName":"/dev/xvda","Ebs":{"DeleteOnTermination":true,"Encrypted":true}}]' --user-data "file://${DAY_DIR}/user-data/server-http.sh" --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=${PREFIX}server},{Key=${TAG_KEY},Value=${TAG_VALUE}}]" --query 'Instances[0].InstanceId' --output text)"
+200:  aws ec2 authorize-security-group-ingress --region "${LAB15_REGION}" --group-id "${SERVER_SG_ID}" --protocol tcp --port 8080 --source-group "${CLIENT_SG_ID}" >/dev/null
+204:  aws ec2 revoke-security-group-egress --region "${LAB15_REGION}" --group-id "${SERVER_SG_ID}" --ip-permissions '[{"IpProtocol":"-1","IpRanges":[{"CidrIp":"0.0.0.0/0"}]}]' >/dev/null || true
+206:  aws ec2 authorize-security-group-egress --region "${LAB15_REGION}" --group-id "${SERVER_SG_ID}" --ip-permissions '[{"IpProtocol":"-1","IpRanges":[{"CidrIp":"0.0.0.0/0"}]}]' >/dev/null || true
+209:  aws ec2 delete-network-acl-entry --region "${LAB15_REGION}" --network-acl-id "${CUSTOM_NACL_ID}" --egress --rule-number 100
+211:  aws ec2 create-network-acl-entry --region "${LAB15_REGION}" --network-acl-id "${CUSTOM_NACL_ID}" --egress --rule-number 100 --protocol 6 --rule-action allow --cidr-block "${CLIENT_CIDR}" --port-range "From=1024,To=65535"
+215:  aws ec2 create-network-acl-entry --region "${LAB15_REGION}" --network-acl-id "${CUSTOM_NACL_ID}" --ingress --rule-number 90 --protocol 6 --rule-action deny --cidr-block "${CLIENT_CIDR}" --port-range "From=8080,To=8080"
+217:  aws ec2 delete-network-acl-entry --region "${LAB15_REGION}" --network-acl-id "${CUSTOM_NACL_ID}" --ingress --rule-number 90
+218:  aws ec2 create-network-acl-entry --region "${LAB15_REGION}" --network-acl-id "${CUSTOM_NACL_ID}" --ingress --rule-number 120 --protocol 6 --rule-action deny --cidr-block "${CLIENT_CIDR}" --port-range "From=8080,To=8080"

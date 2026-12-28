@@ -1,0 +1,12 @@
+# Command: external links audit against allowed-links.txt
+# Timestamp: 2026-12-27T14:20:42Z
+
+PASS all external links allowed:
+https://aws.amazon.com/s3/pricing/
+https://docs.aws.amazon.com/AmazonS3/latest/userguide/
+https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html
+https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html
+https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html
+https://docs.aws.amazon.com/cli/

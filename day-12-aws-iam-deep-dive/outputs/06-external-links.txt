@@ -1,0 +1,14 @@
+# Command: external links audit against allowed-links.txt
+# Timestamp: 2026-12-14T02:43:01Z
+
+PASS all external links are in allowed-links.txt:
+https://docs.aws.amazon.com/cli/
+https://docs.aws.amazon.com/IAM/latest/UserGuide/
+https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html
+https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html
+https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html
+https://docs.aws.amazon.com/service-authorization/latest/reference/
+https://docs.aws.amazon.com/singlesignon/latest/userguide/
+https://docs.aws.amazon.com/STS/latest/APIReference/

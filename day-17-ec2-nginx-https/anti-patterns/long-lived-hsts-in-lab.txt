@@ -1,0 +1,2 @@
+ANTI-PATTERN: add_header Strict-Transport-Security "max-age=63072000" always;
+Long-lived HSTS in an ephemeral lab caches HTTPS enforcement in browsers for two years.
