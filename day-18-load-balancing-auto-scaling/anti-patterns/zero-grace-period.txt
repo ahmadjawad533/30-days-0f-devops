@@ -1,0 +1,2 @@
+ANTI-PATTERN: HealthCheckGracePeriod=0 with HealthCheckType="ELB".
+The ASG marks newly launched instances unhealthy before user-data completes, triggering a replacement loop.

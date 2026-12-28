@@ -1,0 +1,9 @@
+# Command: external links audit against allowed-links.txt
+# Timestamp: 2026-12-28T04:37:50Z
+
+PASS all external links allowed:
+https://aws.amazon.com/elasticloadbalancing/pricing/
+https://docs.aws.amazon.com/autoscaling/ec2/userguide/
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/
+https://docs.aws.amazon.com/cli/
+https://docs.aws.amazon.com/elasticloadbalancing/latest/application/

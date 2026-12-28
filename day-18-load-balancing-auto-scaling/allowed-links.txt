@@ -1,0 +1,5 @@
+https://docs.aws.amazon.com/elasticloadbalancing/latest/application/
+https://docs.aws.amazon.com/autoscaling/ec2/userguide/
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/
+https://aws.amazon.com/elasticloadbalancing/pricing/
+https://docs.aws.amazon.com/cli/
