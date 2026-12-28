@@ -1,0 +1,3 @@
+# UNSAFE EXAMPLE - DO NOT RUN
+# Switches symlink blindly with no health check and no automatic rollback
+ln -sfn /opt/releases/new /opt/current

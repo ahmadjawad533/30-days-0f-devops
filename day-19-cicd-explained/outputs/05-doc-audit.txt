@@ -1,0 +1,8 @@
+# Command: documentation audit (TO VERIFY markers, no prices/quotas/durations)
+# Timestamp: 2026-12-28T05:06:12Z
+
+PASS TO VERIFY present in docs/pipeline-flow.md
+PASS TO VERIFY present in docs/definitions.md
+PASS TO VERIFY present in docs/deployment-strategies.md
+PASS TO VERIFY present in docs/manual-vs-pipeline.md
+PASS TO VERIFY present in docs/experiments.md

@@ -1,0 +1,57 @@
+# Command: ./experiments/run-experiments.sh
+# Timestamp: 2026-12-28T05:06:12Z
+
+=== Tool Versions ===
+tar (GNU tar) 1.35
+gzip 1.15
+
+=== E1: Happy path x2 ===
+[Stage 1] Validate...
+[Stage 2] Test...
+test_health_fail_switch (test_app.TestLab19App.test_health_fail_switch) ... /usr/lib/python3.14/tempfile.py:538: ResourceWarning: Implicitly cleaning up <HTTPError 500: 'Internal Server Error'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_health_ok (test_app.TestLab19App.test_health_ok) ... ok
+test_version_file (test_app.TestLab19App.test_version_file) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.516s
+
+OK
+[Stage 3] Package...
+[Stage 4] Verify artifact...
+[Stage 5] Release -> release-20261228T050613Z-58406...
+[Stage 6] Deploy & health check...
+Pipeline succeeded: release-20261228T050613Z-58406
+[Stage 1] Validate...
+[Stage 2] Test...
+test_health_fail_switch (test_app.TestLab19App.test_health_fail_switch) ... /usr/lib/python3.14/tempfile.py:538: ResourceWarning: Implicitly cleaning up <HTTPError 500: 'Internal Server Error'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_health_ok (test_app.TestLab19App.test_health_ok) ... ok
+test_version_file (test_app.TestLab19App.test_version_file) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.515s
+
+OK
+[Stage 3] Package...
+[Stage 4] Verify artifact...
+[Stage 5] Release -> release-20261228T050614Z-58449...
+[Stage 6] Deploy & health check...
+Pipeline succeeded: release-20261228T050614Z-58449
+Health after E1: ok 1.0.1
+
+=== E2: Failing test stops pipeline (exit 2) ===
+E2 exit code: 2
+
+=== E3: Bad health triggers automatic rollback (exit 5) ===
+E3 exit code: 5
+Health after E3 auto-rollback: ok 1.0.1
+
+=== E4: Manual rollback ===
+Rollback health: 200 ok 1.0.2-bad
+
+=== E5: Reproducibility compare ===
+det1 == det2: MATCH
+det1 == nondet: DIFFER

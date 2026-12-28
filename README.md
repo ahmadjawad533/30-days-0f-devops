@@ -31,7 +31,7 @@ Welcome to **30 Days of DevOps: From Linux Administration to AWS Cloud Engineeri
 | 17 | Deploying a Web Application on AWS EC2 with Nginx and HTTPS | In progress | TBD | [day-17-ec2-nginx-https/](day-17-ec2-nginx-https/) |
 | 18 | AWS Load Balancing and Auto Scaling | In progress | TBD | [day-18-load-balancing-auto-scaling/](day-18-load-balancing-auto-scaling/) |
 | **Phase 4** | **CI/CD and Deployment Automation** | | | |
-| 19 | CI/CD Explained: From Manual Deployments to Automation | Planned | TBD | TBD |
+| 19 | CI/CD Explained: From Manual Deployments to Automation | In progress | TBD | [day-19-cicd-explained/](day-19-cicd-explained/) |
 | 20 | GitHub Actions: Building Your First Automated CI Pipeline | Planned | TBD | TBD |
 | 21 | Automating Docker Builds and Deployments Using GitHub Actions and Amazon ECR | Planned | TBD | TBD |
 | 22 | Building an End-to-End CI/CD Pipeline for AWS EC2 | Planned | TBD | TBD |
