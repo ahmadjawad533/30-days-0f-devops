@@ -33,7 +33,7 @@ Welcome to **30 Days of DevOps: From Linux Administration to AWS Cloud Engineeri
 | **Phase 4** | **CI/CD and Deployment Automation** | | | |
 | 19 | CI/CD Explained: From Manual Deployments to Automation | In progress | TBD | [day-19-cicd-explained/](day-19-cicd-explained/) |
 | 20 | GitHub Actions: Building Your First Automated CI Pipeline | In progress | TBD | [day-20-github-actions-ci/](day-20-github-actions-ci/) |
-| 21 | Automating Docker Builds and Deployments Using GitHub Actions and Amazon ECR | Planned | TBD | TBD |
+| 21 | Automating Docker Builds and Deployments Using GitHub Actions and Amazon ECR | In progress | TBD | [day-21-github-actions-ecr/](day-21-github-actions-ecr/) |
 | 22 | Building an End-to-End CI/CD Pipeline for AWS EC2 | Planned | TBD | TBD |
 | **Phase 5** | **Infrastructure as Code** | | | |
 | 23 | Infrastructure as Code Explained: Getting Started with Terraform and AWS | Planned | TBD | TBD |

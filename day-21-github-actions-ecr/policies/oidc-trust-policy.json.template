@@ -1,0 +1,19 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "GitHubActionsOidcMainOnly",
+      "Effect": "Allow",
+      "Principal": {
+        "Federated": "@OIDC_PROVIDER_ARN@"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+        "StringEquals": {
+          "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+          "token.actions.githubusercontent.com:sub": "repo:@GH_OWNER@/@GH_REPO@:ref:refs/heads/main"
+        }
+      }
+    }
+  ]
+}

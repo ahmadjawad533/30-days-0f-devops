@@ -1,0 +1,8 @@
+# Command: external links audit against allowed-links.txt
+# Timestamp: 2026-12-30T11:17:56Z
+
+PASS all external links allowed:
+https://aws.amazon.com/ecr/pricing/
+https://docs.aws.amazon.com/AmazonECR/latest/userguide/
+https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html
+https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services
