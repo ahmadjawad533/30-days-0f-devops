@@ -1,0 +1,6 @@
+# Command: documentation audit (TO VERIFY markers)
+# Timestamp: 2026-12-30T11:16:13Z
+
+PASS TO VERIFY present in docs/workflow-flow.md
+PASS TO VERIFY present in docs/sha-pinning-notes.md
+PASS TO VERIFY present in docs/experiments.md
