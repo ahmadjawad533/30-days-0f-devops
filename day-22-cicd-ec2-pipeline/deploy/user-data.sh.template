@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -u
+dnf install -y docker >/dev/null
+systemctl enable --now docker
+mkdir -p /opt/lab22
+cat <<'DEPLOY_EOF' > /opt/lab22/deploy.sh
+@DEPLOY_SCRIPT_BODY@
+DEPLOY_EOF
+chmod 750 /opt/lab22/deploy.sh
+shutdown -P +@TTL_MINUTES@

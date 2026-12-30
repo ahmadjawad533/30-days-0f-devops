@@ -1,0 +1,13 @@
+# Command: python3 config_audit.py
+# Timestamp: 2026-12-30T11:22:58Z
+
+  local-lab: PASS []
+  aws-lab: PASS []
+
+=== Self-testing anti-patterns/ ===
+  corrected-provider.tf.txt: PASS (expected PASS)
+  null-resource-provisioner.tf.txt: REJECTED as expected (provisioner, null_resource)
+  output-account-arn.tf.txt: REJECTED as expected (exposed_arn_or_account)
+  provider-with-profile.tf.txt: REJECTED as expected (provider_credentials)
+
+Result: PASS

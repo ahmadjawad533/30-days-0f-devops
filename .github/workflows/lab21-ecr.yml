@@ -1,0 +1,79 @@
+name: Lab 21 ECR OIDC
+
+on:
+  pull_request:
+    paths:
+      - "day-21-github-actions-ecr/**"
+      - ".github/workflows/lab21-ecr.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "day-21-github-actions-ecr/**"
+      - ".github/workflows/lab21-ecr.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab21-ecr-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Validate Python and Dockerfile locally (no AWS)
+        run: |
+          python3 -m py_compile day-21-github-actions-ecr/app/server.py
+          python3 day-21-github-actions-ecr/workflow_audit.py
+
+  publish:
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch')
+    needs: [build-test]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      IMAGE_TAG: ${{ github.sha }}
+      ECR_REPO: lab21-app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@023daa7fe530c5e7b30f81d11b3f07a514d7a8e0 # v4.0.0
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Build, pre-check tag, push, and record digest
+        run: |
+          set -euo pipefail
+          REGISTRY="$(aws ecr get-authorization-token --query 'authorizationData[0].proxyEndpoint' --output text | sed 's|https://||')"
+          if aws ecr describe-images --repository-name "${ECR_REPO}" --image-ids "imageTag=${IMAGE_TAG}" >/dev/null 2>&1; then
+            echo "Image tag ${IMAGE_TAG} already exists (immutable repo)."
+          else
+            aws ecr get-login-password | docker login --username AWS --password-stdin "${REGISTRY}" >/dev/null
+            docker build --build-arg "REVISION=${IMAGE_TAG}" -t "${REGISTRY}/${ECR_REPO}:${IMAGE_TAG}" day-21-github-actions-ecr
+            docker push "${REGISTRY}/${ECR_REPO}:${IMAGE_TAG}" >/dev/null
+          fi
+          DIGEST="$(aws ecr describe-images --repository-name "${ECR_REPO}" --image-ids "imageTag=${IMAGE_TAG}" --query 'imageDetails[0].imageDigest' --output text)"
+          {
+            echo "### Lab 21 ECR Publish Summary"
+            echo "- Repository: \`${ECR_REPO}\`"
+            echo "- Commit SHA: \`${IMAGE_TAG}\`"
+            echo "- Digest: \`${DIGEST}\`"
+          } >> "${GITHUB_STEP_SUMMARY}"

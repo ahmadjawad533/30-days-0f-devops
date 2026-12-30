@@ -1,0 +1,16 @@
+# Command: bash -n *.sh, python3 -m py_compile, shellcheck/hadolint/actionlint (if installed)
+# Timestamp: 2026-12-30T11:17:55Z
+
+PASS bash -n: aws-lab/setup-ecr-oidc.sh
+PASS bash -n: aws-lab/teardown-ecr-oidc.sh
+PASS bash -n: docker-lab/immutability-test.sh
+PASS bash -n: docker-lab/local-build-test.sh
+PASS bash -n: docker-lab/verify-from-ecr.sh
+PASS bash -n: experiments/collect-run-info.sh
+PASS bash -n: static-checks.sh
+PASS py_compile: app/server.py
+PASS py_compile: render_templates.py
+PASS py_compile: workflow_audit.py
+shellcheck: not installed (skipped)
+hadolint: not installed (skipped)
+actionlint: not installed (skipped)

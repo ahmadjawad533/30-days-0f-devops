@@ -1,0 +1,5 @@
+https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html
+https://docs.aws.amazon.com/AmazonECR/latest/userguide/
+https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services
+https://aws.amazon.com/ecr/pricing/
+https://docs.aws.amazon.com/cli/

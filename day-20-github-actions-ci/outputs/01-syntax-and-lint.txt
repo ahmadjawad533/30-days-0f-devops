@@ -1,0 +1,10 @@
+# Command: bash -n *.sh, python3 -m py_compile, shellcheck/actionlint (if installed)
+# Timestamp: 2026-12-30T11:16:13Z
+
+PASS bash -n: experiments/collect-run-info.sh
+PASS bash -n: experiments/make-failing-branch.sh
+PASS bash -n: static-checks.sh
+PASS py_compile: workflow_audit.py
+
+shellcheck: not installed (skipped)
+actionlint: not installed (skipped)

@@ -1,0 +1,4 @@
+{
+  "repositoryName": "anti-pattern-repo",
+  "imageTagMutability": "MUTABLE"
+}

@@ -1,0 +1,14 @@
+# Command: python3 workflow_audit.py
+# Timestamp: 2026-12-30T11:16:13Z
+
+=== Auditing .github/workflows/lab20-ci.yml ===
+  lab20-ci.yml: PASS
+
+=== Self-testing against anti-patterns/ ===
+  corrected-workflow.yml.txt: PASS (expected PASS)
+  pull-request-target.yml.txt: REJECTED as expected (forbidden pattern 'pull_request_target')
+  script-injection.yml.txt: REJECTED as expected (event data interpolated inside run:)
+  unpinned-action.yml.txt: REJECTED as expected (action 'actions/checkout' not pinned to 40-hex SHA (got 'v4'))
+  write-all-permissions.yml.txt: REJECTED as expected (forbidden pattern 'write-all', missing least-privilege 'contents: read' permissions)
+
+Result: PASS

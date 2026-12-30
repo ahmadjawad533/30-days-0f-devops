@@ -1,0 +1,13 @@
+# Command: python3 workflow_audit.py
+# Timestamp: 2026-12-30T11:17:56Z
+
+Workflow lab21-ecr.yml: PASS []
+
+=== Self-testing anti-patterns/ ===
+  corrected-oidc-trust.json.txt: PASS (expected PASS)
+  ecr-wildcard-push.json.txt: REJECTED as expected (overly broad ECR push permission)
+  mutable-ecr-tag.json.txt: REJECTED as expected (MUTABLE ECR tag mutability disallowed)
+  top-level-id-token.yml.txt: REJECTED as expected (id-token: write must be at job level, not top level)
+  wildcard-oidc-sub.json.txt: REJECTED as expected (wildcard or StringLike in OIDC sub condition disallowed)
+
+Result: PASS

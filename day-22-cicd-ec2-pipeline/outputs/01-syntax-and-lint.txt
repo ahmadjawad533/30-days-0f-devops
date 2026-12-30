@@ -1,0 +1,13 @@
+# Command: bash -n *.sh, python3 -m py_compile, shellcheck/hadolint/actionlint (if installed)
+# Timestamp: 2026-12-30T11:20:31Z
+
+PASS bash -n: aws-lab/inspect.sh
+PASS bash -n: aws-lab/setup.sh
+PASS bash -n: aws-lab/teardown.sh
+PASS bash -n: deploy/deploy.sh
+PASS bash -n: experiments/collect-run-info.sh
+PASS bash -n: experiments/make-broken-release.sh
+PASS bash -n: static-checks.sh
+PASS py_compile: app/server.py
+PASS py_compile: workflow_audit.py
+PASS py_compile: config_audit.py

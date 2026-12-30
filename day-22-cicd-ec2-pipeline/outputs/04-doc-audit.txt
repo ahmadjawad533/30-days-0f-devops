@@ -1,0 +1,7 @@
+# Command: documentation audit (TO VERIFY markers)
+# Timestamp: 2026-12-30T11:20:32Z
+
+PASS TO VERIFY present in docs/pipeline-flow.md
+PASS TO VERIFY present in docs/identity-table.md
+PASS TO VERIFY present in docs/threats-and-controls.md
+PASS TO VERIFY present in docs/experiments.md
