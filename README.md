@@ -36,7 +36,7 @@ Welcome to **30 Days of DevOps: From Linux Administration to AWS Cloud Engineeri
 | 21 | Automating Docker Builds and Deployments Using GitHub Actions and Amazon ECR | In progress | TBD | [day-21-github-actions-ecr/](day-21-github-actions-ecr/) |
 | 22 | Building an End-to-End CI/CD Pipeline for AWS EC2 | In progress | TBD | [day-22-cicd-ec2-pipeline/](day-22-cicd-ec2-pipeline/) |
 | **Phase 5** | **Infrastructure as Code** | | | |
-| 23 | Infrastructure as Code Explained: Getting Started with Terraform and AWS | Planned | TBD | TBD |
+| 23 | Infrastructure as Code Explained: Getting Started with Terraform and AWS | In progress | TBD | [day-23-terraform-getting-started/](day-23-terraform-getting-started/) |
 | 24 | Provisioning AWS Infrastructure with Terraform: VPC, Subnets and EC2 | Planned | TBD | TBD |
 | 25 | Terraform State Management and Remote Backends Using Amazon S3 | Planned | TBD | TBD |
 | **Phase 6** | **Monitoring, Security and Cloud Operations** | | | |

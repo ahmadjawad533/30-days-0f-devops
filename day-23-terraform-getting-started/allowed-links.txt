@@ -1,0 +1,6 @@
+https://developer.hashicorp.com/terraform/language
+https://developer.hashicorp.com/terraform/cli
+https://opentofu.org/docs/
+https://registry.terraform.io/providers/hashicorp/aws/latest/docs
+https://docs.aws.amazon.com/AmazonS3/latest/userguide/
+https://docs.aws.amazon.com/cli/

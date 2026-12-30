@@ -1,0 +1,8 @@
+# Command: bash -n *.sh, python3 -m py_compile config_audit.py
+# Timestamp: 2026-12-30T11:22:58Z
+
+PASS bash -n: scripts/run-aws-lab.sh
+PASS bash -n: scripts/run-local-lab.sh
+PASS bash -n: scripts/verify-destroyed.sh
+PASS bash -n: static-checks.sh
+PASS py_compile: config_audit.py

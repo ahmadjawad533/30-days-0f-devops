@@ -1,0 +1,9 @@
+# Command: grep safety audit on scripts/*.sh
+# Timestamp: 2026-12-30T11:22:58Z
+
+=== scripts/run-aws-lab.sh ===
+PASS no forbidden patterns
+=== scripts/run-local-lab.sh ===
+PASS no forbidden patterns
+=== scripts/verify-destroyed.sh ===
+PASS no forbidden patterns
