@@ -1,0 +1,6 @@
+https://docs.aws.amazon.com/systems-manager/latest/userguide/
+https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html
+https://docs.aws.amazon.com/AmazonECR/latest/userguide/
+https://docs.github.com/en/actions/deployment/targeting-different-environments/using-environments-for-deployment
+https://aws.amazon.com/ec2/pricing/
+https://docs.aws.amazon.com/cli/

@@ -1,0 +1,14 @@
+{
+  "rules": [
+    {
+      "rulePriority": 1,
+      "description": "Keep last @KEEP_COUNT@ images",
+      "selection": {
+        "tagStatus": "any",
+        "countType": "imageCountMoreThan",
+        "countNumber": @KEEP_COUNT@
+      },
+      "action": { "type": "expire" }
+    }
+  ]
+}

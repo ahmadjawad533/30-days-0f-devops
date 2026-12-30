@@ -1,0 +1,138 @@
+name: Lab 22 End-to-End EC2 Pipeline
+
+on:
+  pull_request:
+    paths:
+      - "day-22-cicd-ec2-pipeline/**"
+      - ".github/workflows/lab22-pipeline.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "day-22-cicd-ec2-pipeline/**"
+      - ".github/workflows/lab22-pipeline.yml"
+  workflow_dispatch:
+    inputs:
+      digest:
+        description: "Optional sha256 digest to deploy (skips build/push)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab22-deploy
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build-test:
+    if: github.event_name != 'workflow_dispatch' || github.event.inputs.digest == ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Validate Python and audits (no AWS)
+        run: |
+          python3 -m py_compile day-22-cicd-ec2-pipeline/app/server.py
+          python3 day-22-cicd-ec2-pipeline/workflow_audit.py
+          python3 day-22-cicd-ec2-pipeline/config_audit.py
+
+  publish:
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && github.event.inputs.digest == '')
+    needs: [build-test]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+    env:
+      IMAGE_TAG: ${{ github.sha }}
+      ECR_REPO: lab22-app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Assume OIDC push role
+        uses: aws-actions/configure-aws-credentials@023daa7fe530c5e7b30f81d11b3f07a514d7a8e0 # v4.0.0
+        with:
+          role-to-assume: ${{ vars.AWS_PUSH_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Build and push immutable image
+        id: push
+        run: |
+          set -euo pipefail
+          REGISTRY="$(aws ecr get-authorization-token --query 'authorizationData[0].proxyEndpoint' --output text | sed 's|https://||')"
+          if ! aws ecr describe-images --repository-name "${ECR_REPO}" --image-ids "imageTag=${IMAGE_TAG}" >/dev/null 2>&1; then
+            aws ecr get-login-password | docker login --username AWS --password-stdin "${REGISTRY}" >/dev/null
+            docker build --build-arg "REVISION=${IMAGE_TAG}" -t "${REGISTRY}/${ECR_REPO}:${IMAGE_TAG}" day-22-cicd-ec2-pipeline
+            docker push "${REGISTRY}/${ECR_REPO}:${IMAGE_TAG}" >/dev/null
+          fi
+          DIGEST="$(aws ecr describe-images --repository-name "${ECR_REPO}" --image-ids "imageTag=${IMAGE_TAG}" --query 'imageDetails[0].imageDigest' --output text)"
+          echo "digest=${DIGEST}" >> "${GITHUB_OUTPUT}"
+
+  deploy:
+    if: always() && (github.event_name == 'workflow_dispatch' && github.event.inputs.digest != '' || needs.publish.result == 'success')
+    needs: [publish]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: lab22-prod
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      DEPLOY_DIGEST: ${{ github.event.inputs.digest || needs.publish.outputs.digest }}
+    steps:
+      - name: Assume OIDC deploy role
+        uses: aws-actions/configure-aws-credentials@023daa7fe530c5e7b30f81d11b3f07a514d7a8e0 # v4.0.0
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Validate digest and trigger SSM deploy
+        run: |
+          set -euo pipefail
+          if ! [[ "${DEPLOY_DIGEST}" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+            echo "Invalid digest format" >&2
+            exit 1
+          fi
+          CMD_ID="$(aws ssm send-command \
+            --document-name "AWS-RunShellScript" \
+            --targets "Key=tag:project,Values=30days-lab22" \
+            --parameters "commands=[\"/opt/lab22/deploy.sh deploy ${DEPLOY_DIGEST}\"]" \
+            --query 'Command.CommandId' --output text)"
+          STATUS="InProgress"
+          for _ in $(seq 1 24); do
+            sleep 5
+            STATUS="$(aws ssm list-command-invocations --command-id "${CMD_ID}" --details --query 'CommandInvocations[0].Status' --output text)"
+            [[ "${STATUS}" == "InProgress" || "${STATUS}" == "Pending" || "${STATUS}" == "Delayed" ]] || break
+          done
+          RC="$(aws ssm list-command-invocations --command-id "${CMD_ID}" --details --query 'CommandInvocations[0].ResponseCode' --output text)"
+          OUTCOME="rollback-failed"
+          [[ "${RC}" == "0" ]] && OUTCOME="deployed"
+          [[ "${RC}" == "10" ]] && OUTCOME="rolled-back"
+          echo "Deploy outcome: ${OUTCOME}"
+          if [[ "${OUTCOME}" == "deployed" ]]; then
+            V_ID="$(aws ssm send-command \
+              --document-name "AWS-RunShellScript" \
+              --targets "Key=tag:project,Values=30days-lab22" \
+              --parameters "commands=[\"/opt/lab22/deploy.sh verify ${DEPLOY_DIGEST}\"]" \
+              --query 'Command.CommandId' --output text)"
+            sleep 5
+            aws ssm list-command-invocations --command-id "${V_ID}" --query 'CommandInvocations[0].Status' --output text
+          fi
+          {
+            echo "### Lab 22 Deploy Summary"
+            echo "- Outcome: \`${OUTCOME}\`"
+            echo "- Digest: \`${DEPLOY_DIGEST}\`"
+          } >> "${GITHUB_STEP_SUMMARY}"
+          [[ "${OUTCOME}" == "deployed" ]]

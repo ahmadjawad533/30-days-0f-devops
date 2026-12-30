@@ -1,0 +1,16 @@
+# Command: python3 workflow_audit.py && python3 config_audit.py
+# Timestamp: 2026-12-30T11:20:32Z
+
+Workflow lab22-pipeline.yml: PASS []
+  cancel-deploy-in-progress.yml.txt: REJECTED as expected (deploy concurrency must use cancel-in-progress: false, deploy job must declare an environment)
+  deploy-policy.json.template: PASS []
+  deploy-trust.json.template: PASS []
+  instance-policy.json.template: PASS []
+  instance-trust.json.template: PASS []
+  lifecycle-policy.json.template: PASS []
+  push-policy.json.template: PASS []
+  push-trust.json.template: PASS []
+  ssm-wildcard.json.txt: REJECTED as expected (wildcard ssm:* or * disallowed)
+  untagged-send-command.json.txt: REJECTED as expected (ssm:SendCommand on instances must require aws:ResourceTag/project=30days-lab22)
+
+Result: PASS
